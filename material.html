@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pembelajaran Materi LMS BTQR">
+  <title>LMS BTQR - Bait Tahfidz Al-Qur'an Ridhallah</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-layout">
+    <div class="sidebar-overlay"></div>
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-icon">ب</div>
+          <div class="brand-text"><h3>LMS BTQR</h3><p>Bahasa Arab</p></div>
+        </div>
+      </div>
+            <nav class="sidebar-nav" style="gap: 4px; display: flex; flex-direction: column;">
+        <a href="dashboard.html" ><span class="nav-icon"><i class="fas fa-th-large"></i></span> Dashboard</a>
+        <a href="profile.html" ><span class="nav-icon"><i class="fas fa-user"></i></span> Profile</a>
+        <a href="#" ><span class="nav-icon"><i class="fas fa-file-signature"></i></span> Pakta Integritas</a>
+        <a href="courses.html" class="active"><span class="nav-icon"><i class="fas fa-book"></i></span> Modul</a>
+        <a href="induksi.html" ><span class="nav-icon"><i class="fas fa-chalkboard-teacher"></i></span> Induksi</a>
+        <a href="tryout.html" ><span class="nav-icon"><i class="fas fa-vial"></i></span> Try Out</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="user-avatar" id="sidebarAvatar">MF</div>
+          <div class="user-info"><h4 id="sidebarName">Muhammad Faqih</h4><p>Peserta Didik</p></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle">☰</button>
+          <div class="breadcrumb">
+            <a href="dashboard.html">Dashboard</a>
+            <span class="sep">›</span>
+            <a href="course-detail.html">Modul Belajar</a>
+            <span class="sep">›</span>
+            <span id="materialBreadcrumb">Materi</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="user-menu">
+            <div class="avatar" id="topbarAvatar">MF</div>
+            <span id="topbarName">Muhammad Faqih</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <!-- Floating Reading Timer -->
+        <div class="reading-timer" id="readingTimer">
+          <span class="timer-icon"><i class="fas fa-hourglass-half"></i></span>
+          <div class="timer-details">
+            <span class="timer-label">Waktu Baca Minimum:</span>
+            <span class="timer-countdown" id="readTimer">05:00</span>
+          </div>
+        </div>
+
+        <div class="material-container animate-fade-up">
+          <div class="material-header">
+            <div class="material-meta">
+              <span class="badge-accent">Materi E-Learning</span>
+              <span class="duration" id="matDuration"><i class="fas fa-clock"></i> 45 menit</span>
+            </div>
+            <h1 id="matTitle">Judul Materi</h1>
+            <p id="matSubtitle">Modul 1</p>
+          </div>
+
+          <!-- Reading Progress Bar -->
+          <div class="reading-progress-container">
+            <div class="reading-progress-bar" id="readingProgressBar"></div>
+          </div>
+
+          <div class="material-content" id="matContent">
+            <!-- Content from data.js will be injected here -->
+            <p>Memuat materi...</p>
+          </div>
+
+          <div class="material-footer" id="materialFooter">
+            <p class="footer-note" id="timerNote">⚠️ Anda harus membaca materi ini minimal <span id="minReadTime">5</span> menit untuk dapat menandai selesai.</p>
+            <div class="footer-actions">
+              <a href="course-detail.html" class="btn btn-outline">KEMBALI</a>
+              <button class="btn btn-secondary disabled" id="btnComplete" onclick="markCompleted()" disabled>Selesai Dibaca ✓</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    let state = {
+      courseId: 'nahwu',
+      moduleNum: 1,
+      minReadSeconds: 15, // Demo: 15 detik (Produksi harusnya lebih lama misal 300 / 5menit)
+      timeLeft: 15,
+      interval: null,
+      isCompleted: false,
+    };
+
+    function initMaterial() {
+      const params = new URLSearchParams(window.location.search);
+      state.courseId = params.get('course') || 'nahwu';
+      state.moduleNum = parseInt(params.get('module')) || 1;
+
+      const mod = getModule(state.courseId, state.moduleNum);
+      if (!mod || !mod.material) {
+        document.getElementById('matContent').innerHTML = '<p>Materi tidak ditemukan.</p>';
+        return;
+      }
+
+      document.getElementById('matTitle').innerHTML = mod.material.title;
+      document.getElementById('matSubtitle').innerHTML = `${COURSES_DATA[state.courseId].title} — Modul ${state.moduleNum}`;
+      document.getElementById('matDuration').innerHTML = `<i class="fas fa-clock"></i> ${mod.material.duration}`;
+      document.getElementById('materialBreadcrumb').innerHTML = mod.material.title;
+      document.getElementById('matContent').innerHTML = mod.material.content;
+      document.title = mod.material.title + ' - LMS BTQR';
+
+      // Setup Reading Progress Bar
+      window.addEventListener('scroll', () => {
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        document.getElementById('readingProgressBar').style.width = scrolled + "%";
+      });
+
+      // Check if already done
+      const status = LMS.getActivityStatus(state.courseId, state.moduleNum, 'material');
+      if (status === 'done') {
+        state.isCompleted = true;
+        showCompletedState();
+      } else {
+        startReadingTimer();
+        // Set proper minimum reading time (e.g., 5 mins) in production. Using 15s for demo.
+      }
+    }
+
+    function startReadingTimer() {
+      updateTimerUI();
+      state.interval = setInterval(() => {
+        state.timeLeft--;
+        LMS.saveOnlineTime(); // simulate online usage tracking
+        updateTimerUI();
+        if (state.timeLeft <= 0) {
+          clearInterval(state.interval);
+          enableCompletion();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      if (state.timeLeft <= 0) return;
+      const m = Math.floor(state.timeLeft / 60);
+      const s = state.timeLeft % 60;
+      document.getElementById('readTimer').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function enableCompletion() {
+      const btn = document.getElementById('btnComplete');
+      btn.disabled = false;
+      btn.classList.remove('disabled');
+      btn.textContent = 'Tandai Selesai ✓';
+      // Change timer message
+      document.getElementById('timerNote').innerHTML = '<i class="fas fa-check-circle"></i> Anda telah membaca materi ini. Anda kini dapat menandainya sebagai selesai.';
+      const timerUI = document.getElementById('readingTimer');
+      timerUI.style.background = 'var(--clr-success)';
+      timerUI.style.color = 'white';
+      timerUI.innerHTML = '<span><i class="fas fa-check-circle"></i> Waktu baca selesai</span>';
+      setTimeout(() => timerUI.style.opacity = '0', 3000);
+    }
+
+    function showCompletedState() {
+      const btn = document.getElementById('btnComplete');
+      btn.disabled = true;
+      btn.textContent = 'Materi Sudah Diselesaikan ✓';
+      btn.style.background = 'var(--clr-success)';
+      document.getElementById('timerNote').innerHTML = '<i class="fas fa-check-circle"></i> Materi ini telah Anda selesaikan.';
+      document.getElementById('readingTimer').style.display = 'none';
+    }
+
+    function markCompleted() {
+      if (!state.isCompleted && state.timeLeft <= 0) {
+        state.isCompleted = true;
+        LMS.completeActivity(state.courseId, state.moduleNum, 'material');
+        
+        LMS.addNotification({
+          title: 'Materi Selesai',
+          message: `Anda telah menyelesaikan Modul ${state.moduleNum}. Lanjutkan ke tahap Resume.`,
+          icon: '📄'
+        });
+
+        alert('Materi berhasil ditandai selesai! Melanjutkan ke halaman Modul Belajar...');
+        window.location.href = `course-detail.html`;
+      }
+    }
+
+    initMaterial();
+  </script>
+</body>
+</html>
+

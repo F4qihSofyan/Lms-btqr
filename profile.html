@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Profil Peserta Didik - LMS BTQR">
+  <title>LMS BTQR - Bait Tahfidz Al-Qur'an Ridhallah</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-layout">
+    <div class="sidebar-overlay"></div>
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-icon">ب</div>
+          <div class="brand-text"><h3>LMS BTQR</h3><p>Bahasa Arab</p></div>
+        </div>
+      </div>
+            <nav class="sidebar-nav" style="gap: 4px; display: flex; flex-direction: column;">
+        <a href="dashboard.html" ><span class="nav-icon"><i class="fas fa-th-large"></i></span> Dashboard</a>
+        <a href="profile.html" class="active"><span class="nav-icon"><i class="fas fa-user"></i></span> Profile</a>
+        <a href="#" ><span class="nav-icon"><i class="fas fa-file-signature"></i></span> Pakta Integritas</a>
+        <a href="courses.html" ><span class="nav-icon"><i class="fas fa-book"></i></span> Modul</a>
+        <a href="induksi.html" ><span class="nav-icon"><i class="fas fa-chalkboard-teacher"></i></span> Induksi</a>
+        <a href="tryout.html" ><span class="nav-icon"><i class="fas fa-vial"></i></span> Try Out</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="user-avatar" id="sidebarAvatar">MF</div>
+          <div class="user-info"><h4 id="sidebarName">Muhammad Faqih</h4><p>Peserta Didik</p></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle">☰</button>
+          <div class="breadcrumb">
+            <a href="dashboard.html">Dashboard</a>
+            <span class="sep">›</span>
+            <span>Profil Saya</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="user-menu">
+            <div class="avatar" id="topbarAvatar">MF</div>
+            <span id="topbarName">Muhammad Faqih</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <!-- Profile Header -->
+        <div class="profile-header-card animate-fade-up">
+          <div class="profile-cover"></div>
+          <div class="profile-info">
+            <div class="profile-avatar" id="mainAvatar" onclick="document.getElementById('photoUpload').click()" style="cursor:pointer; position:relative" title="Klik untuk ubah foto">
+              <span id="mainAvatarText">MF</span>
+              <img id="mainAvatarImg" src="" style="display:none; width:100%; height:100%; border-radius:50%; object-fit:cover; position:absolute; inset:0" />
+            </div>
+            <input type="file" id="photoUpload" accept="image/*" style="display:none" onchange="uploadPhoto(event)">
+            
+            <div class="profile-details">
+              <h2 id="profName">Muhammad Faqih Sofyan</h2>
+              <p id="profMeta">Peserta Didik • Angkatan 2026 • Kelas Mutawassith B</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <!-- Left: Info -->
+          <div>
+            <!-- Personal Info Card -->
+            <div class="card animate-fade-up delay-1" style="margin-bottom:24px">
+              <div class="card-header">
+                <h3><i class="fas fa-vial"></i> Informasi Pribadi</h3>
+                <a href="#" class="card-action" onclick="toggleEdit(); return false;" id="btnEdit">Edit ✏️</a>
+              </div>
+              <div class="card-body">
+                <table style="width:100%" id="viewTable">
+                  <tr>
+                    <td style="font-weight:600;width:180px;padding:12px 16px;color:var(--clr-text-secondary);border-bottom:1px solid var(--clr-border)">Nama Lengkap</td>
+                    <td style="padding:12px 16px;border-bottom:1px solid var(--clr-border)" id="viewName"></td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600;padding:12px 16px;color:var(--clr-text-secondary);border-bottom:1px solid var(--clr-border)">Nomor Akun</td>
+                    <td style="padding:12px 16px;border-bottom:1px solid var(--clr-border)" id="viewAcc"></td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600;padding:12px 16px;color:var(--clr-text-secondary);border-bottom:1px solid var(--clr-border)">Email</td>
+                    <td style="padding:12px 16px;border-bottom:1px solid var(--clr-border)" id="viewEmail"></td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600;padding:12px 16px;color:var(--clr-text-secondary);border-bottom:1px solid var(--clr-border)">No. Telepon</td>
+                    <td style="padding:12px 16px;border-bottom:1px solid var(--clr-border)" id="viewPhone"></td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600;padding:12px 16px;color:var(--clr-text-secondary);border-bottom:1px solid var(--clr-border)">Kelas</td>
+                    <td style="padding:12px 16px;border-bottom:1px solid var(--clr-border)" id="viewClass"></td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600;padding:12px 16px;color:var(--clr-text-secondary)">Tanggal Bergabung</td>
+                    <td style="padding:12px 16px" id="viewJoinDate"></td>
+                  </tr>
+                </table>
+
+                <table style="width:100%; display:none" id="editTable">
+                  <tr>
+                    <td style="padding:8px 0"><input type="text" id="editName" class="task-textarea" style="min-height:auto;padding:8px" placeholder="Nama Lengkap"></td>
+                  </tr>
+                  <tr>
+                    <td style="padding:8px 0"><input type="text" id="editEmail" class="task-textarea" style="min-height:auto;padding:8px" placeholder="Email"></td>
+                  </tr>
+                  <tr>
+                    <td style="padding:8px 0"><input type="text" id="editPhone" class="task-textarea" style="min-height:auto;padding:8px" placeholder="No. Telepon"></td>
+                  </tr>
+                  <tr>
+                    <td style="padding:8px 0;text-align:right">
+                      <button class="btn btn-outline btn-sm" onclick="toggleEdit()">Batal</button>
+                      <button class="btn btn-primary btn-sm" onclick="saveProfile()">Simpan</button>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+
+            <!-- Grades Table -->
+            <div class="card animate-fade-up delay-2">
+              <div class="card-header">
+                <h3>📊 Rekap Nilai Nahwu</h3>
+                <a href="#" class="card-action">Unduh Rapor →</a>
+              </div>
+              <div class="card-body">
+                <div class="table-wrapper">
+                  <table id="gradesTable">
+                    <thead>
+                      <tr>
+                        <th>Modul</th>
+                        <th>Pre-Test</th>
+                        <th>Tugas</th>
+                        <th>Post-Test</th>
+                        <th>Rata-rata</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <!-- Dynamic -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Quick Stats -->
+          <div>
+            <div class="card animate-fade-up delay-3" style="margin-bottom:24px">
+              <div class="card-header"><h3><i class="fas fa-award"></i> Pencapaian Nahwu</h3></div>
+              <div class="card-body text-center" style="padding:32px 24px">
+                <div style="font-size:3rem;margin-bottom:8px">🌟</div>
+                <div style="font-size:2rem;font-weight:800;color:var(--clr-primary)" id="achAvg">0</div>
+                <p style="color:var(--clr-text-secondary);font-size:0.85rem;margin-bottom:20px">Rata-rata Nilai Keseluruhan</p>
+                <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+                  <div style="background:var(--clr-primary-light);padding:8px 16px;border-radius:var(--radius-pill);font-size:0.78rem;font-weight:600;color:var(--clr-primary)"><i class="fas fa-book"></i> <span id="achMod">0</span> Modul Selesai</div>
+                  <div style="background:var(--clr-info-light);padding:8px 16px;border-radius:var(--radius-pill);font-size:0.78rem;font-weight:600;color:var(--clr-info)"><i class="fas fa-clock"></i> <span id="achTime">0</span> Belajar</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    let isEditing = false;
+    let currentUser = null;
+
+    function initProfile() {
+      currentUser = LMS.getUser();
+      if (!currentUser) return;
+
+      renderProfileInfo();
+      renderGrades();
+      renderAchievements();
+    }
+
+    function renderProfileInfo() {
+      document.getElementById('profName').textContent = currentUser.name;
+      document.getElementById('profMeta').textContent = `${currentUser.role} • ${currentUser.batch} • Kelas ${currentUser.class}`;
+      
+      document.getElementById('viewName').textContent = currentUser.name;
+      document.getElementById('viewAcc').textContent = currentUser.accountNumber;
+      document.getElementById('viewEmail').textContent = currentUser.email;
+      document.getElementById('viewPhone').textContent = currentUser.phone;
+      document.getElementById('viewClass').textContent = currentUser.class;
+      document.getElementById('viewJoinDate').textContent = currentUser.joinDate;
+
+      if(currentUser.photo) {
+        document.getElementById('mainAvatarText').style.display = 'none';
+        document.getElementById('mainAvatarImg').style.display = 'block';
+        document.getElementById('mainAvatarImg').src = currentUser.photo;
+      } else {
+        document.getElementById('mainAvatarText').textContent = currentUser.initials;
+        document.getElementById('mainAvatarImg').style.display = 'none';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      if (isEditing) {
+        document.getElementById('viewTable').style.display = 'none';
+        document.getElementById('editTable').style.display = 'table';
+        document.getElementById('btnEdit').style.display = 'none';
+        
+        document.getElementById('editName').value = currentUser.name;
+        document.getElementById('editEmail').value = currentUser.email;
+        document.getElementById('editPhone').value = currentUser.phone;
+      } else {
+        document.getElementById('viewTable').style.display = 'table';
+        document.getElementById('editTable').style.display = 'none';
+        document.getElementById('btnEdit').style.display = 'block';
+      }
+    }
+
+    function saveProfile() {
+      const name = document.getElementById('editName').value;
+      const email = document.getElementById('editEmail').value;
+      const phone = document.getElementById('editPhone').value;
+
+      let initials = name.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase();
+
+      currentUser.name = name;
+      currentUser.shortName = name.split(' ')[0] + ' ' + (name.split(' ')[1] || '');
+      currentUser.email = email;
+      currentUser.phone = phone;
+      currentUser.initials = initials;
+
+      LMS.setUser(currentUser);
+      syncGlobalUI();
+      renderProfileInfo();
+      toggleEdit();
+      showNotification('Profil berhasil diperbarui!', 'success');
+    }
+
+    function uploadPhoto(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          currentUser.photo = e.target.result;
+          LMS.setUser(currentUser);
+          renderProfileInfo();
+          showNotification('Foto profile berhasil diubah', 'success');
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function renderGrades() {
+      const scores = LMS.getScores()['nahwu'] || {};
+      const tbody = document.querySelector('#gradesTable tbody');
+      let html = '';
+
+      for(let i=1; i<=8; i++) {
+        const s = scores[i];
+        if(!s) continue;
+        const pre = s.pretest || '-';
+        const task = s.task || '-';
+        const post = s.posttest || '-';
+        
+        let avg = 0, count = 0;
+        if(s.pretest){ avg+=s.pretest; count++;}
+        if(s.task){ avg+=s.task; count++;}
+        if(s.posttest){ avg+=s.posttest; count++;}
+        if(s.resume){ avg+=s.resume; count++;} // included if any
+        
+        const avgDisplay = count > 0 ? Math.round(avg/count) : '-';
+
+        html += `
+          <tr>
+            <td style="font-weight:600">Modul ${i}</td>
+            <td>${pre}</td>
+            <td>${task}</td>
+            <td>${post}</td>
+            <td style="font-weight:700;color:var(--clr-primary)">${avgDisplay}</td>
+          </tr>
+        `;
+      }
+      if(html === '') html = '<tr><td colspan="5" style="text-align:center">Belum ada nilai.</td></tr>';
+      tbody.innerHTML = html;
+    }
+
+    function renderAchievements() {
+      document.getElementById('achAvg').textContent = LMS.getCourseAverage('nahwu');
+      document.getElementById('achMod').textContent = LMS.getCompletedModules('nahwu');
+      const t = LMS.getTotalOnlineTime();
+      document.getElementById('achTime').textContent = `${Math.floor(t/3600)}j ${Math.floor((t%3600)/60)}m`;
+    }
+
+    initProfile();
+  </script>
+</body>
+</html>
+

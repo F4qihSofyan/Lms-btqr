@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pengumpulan Tugas LMS BTQR">
+  <title>LMS BTQR - Bait Tahfidz Al-Qur'an Ridhallah</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-layout">
+    <div class="sidebar-overlay"></div>
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-icon">ب</div>
+          <div class="brand-text"><h3>LMS BTQR</h3><p>Bahasa Arab</p></div>
+        </div>
+      </div>
+            <nav class="sidebar-nav" style="gap: 4px; display: flex; flex-direction: column;">
+        <a href="dashboard.html" ><span class="nav-icon"><i class="fas fa-th-large"></i></span> Dashboard</a>
+        <a href="profile.html" ><span class="nav-icon"><i class="fas fa-user"></i></span> Profile</a>
+        <a href="#" ><span class="nav-icon"><i class="fas fa-file-signature"></i></span> Pakta Integritas</a>
+        <a href="courses.html" class="active"><span class="nav-icon"><i class="fas fa-book"></i></span> Modul</a>
+        <a href="induksi.html" ><span class="nav-icon"><i class="fas fa-chalkboard-teacher"></i></span> Induksi</a>
+        <a href="tryout.html" ><span class="nav-icon"><i class="fas fa-vial"></i></span> Try Out</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="user-avatar" id="sidebarAvatar">MF</div>
+          <div class="user-info"><h4 id="sidebarName">Muhammad Faqih</h4><p>Peserta Didik</p></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle">☰</button>
+          <div class="breadcrumb">
+            <a href="dashboard.html">Dashboard</a>
+            <span class="sep">›</span>
+            <a href="course-detail.html">Modul Belajar</a>
+            <span class="sep">›</span>
+            <span id="taskBreadcrumb">Tugas</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="user-menu">
+            <div class="avatar" id="topbarAvatar">MF</div>
+            <span id="topbarName">Muhammad Faqih</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div class="task-container animate-fade-up">
+          <div class="task-info-card">
+            <div class="task-header-flex">
+              <div>
+                <span class="badge-accent" id="badgeType">Penugasan</span>
+                <h2 id="taskTitle" style="margin-top:10px">Tugas Modul 1</h2>
+                <p id="taskSubtitle" style="color:var(--clr-text-secondary);font-size:0.9rem">Ilmu Nahwu</p>
+              </div>
+              <div class="task-status status-badge belum" id="taskStatusBadge">Belum Dikumpul</div>
+            </div>
+            <div class="task-instruction" style="margin-top:20px;padding:16px;background:var(--clr-bg);border-radius:var(--radius-sm)">
+              <h4><i class="fas fa-edit"></i> Instruksi:</h4>
+              <p id="taskInstruction">Memuat instruksi...</p>
+            </div>
+          </div>
+
+          <div class="task-submission-card" id="submissionContainer">
+            <h3>Pengumpulan</h3>
+            
+            <!-- Type: Resume (Textarea) -->
+            <div id="typeResume" style="display:none;margin-top:16px">
+              <label for="resumeInput" style="display:block;margin-bottom:8px;font-weight:600">Tulis Rangkuman Anda:</label>
+              <textarea id="resumeInput" rows="10" class="task-textarea" placeholder="Mulai menulis rangkuman di sini..."></textarea>
+            </div>
+
+            <!-- Type: File Upload -->
+            <div id="typeTask" style="display:none;margin-top:16px">
+              <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📁</div>
+                <p>Klik atau seret file ke area ini untuk mengunggah</p>
+                <span class="upload-note">Format format didukung: PDF, DOCX, JPG (Maks. 5MB)</span>
+                <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.jpg,.png" style="display:none">
+                <button class="btn btn-outline btn-sm" style="margin-top:12px" onclick="document.getElementById('fileInput').click()">Pilih File</button>
+              </div>
+              <div id="filePreview" class="file-preview" style="display:none">
+                <span class="file-icon">📄</span>
+                <div class="file-details">
+                  <span class="file-name" id="fileName">dokumen.pdf</span>
+                  <span class="file-size" id="fileSize">1.2 MB</span>
+                </div>
+                <button class="btn-remove-file" onclick="removeFile()">✕</button>
+              </div>
+            </div>
+
+            <div class="task-actions" style="margin-top:24px;display:flex;justify-content:flex-end;gap:12px">
+              <button class="btn btn-primary" id="btnSubmitTask" onclick="submitTask()">Kirim Jawaban <i class="fas fa-file-upload"></i></button>
+            </div>
+          </div>
+
+          <!-- Submitted View -->
+          <div class="task-submission-card" id="submittedView" style="display:none;background:#e8f8f0;border-color:var(--clr-success)">
+            <h3 style="color:var(--clr-success);display:flex;align-items:center;gap:8px"><i class="fas fa-check-circle"></i> Tugas Berhasil Dikumpulkan</h3>
+            <div style="margin-top:16px">
+              <p><strong>Waktu Pengumpulan:</strong> <span id="submitTime"></span></p>
+              <p><strong>Status:</strong> Menunggu Penilaian Dosen / <span id="submitScore">Belum Dinilai</span></p>
+              <div id="submittedContentBox" style="margin-top:16px;padding:16px;background:white;border-radius:var(--radius-sm);border:1px solid #d4ebd9"></div>
+            </div>
+            <div style="margin-top:20px">
+              <a href="course-detail.html" class="btn btn-secondary">Kembali ke Modul</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    let state = {
+      courseId: 'nahwu',
+      moduleNum: 1,
+      type: 'resume', // 'resume' or 'task'
+      submittedTask: null,
+      selectedFile: null
+    };
+
+    function initTask() {
+      const params = new URLSearchParams(window.location.search);
+      state.courseId = params.get('course') || 'nahwu';
+      state.moduleNum = parseInt(params.get('module')) || 1;
+      state.type = params.get('type') || 'resume';
+
+      const mod = getModule(state.courseId, state.moduleNum);
+      if (!mod) return;
+
+      const isResume = state.type === 'resume';
+      
+      document.getElementById('taskTitle').innerHTML = isResume ? `Resume Modul ${state.moduleNum}` : `Tugas Modul ${state.moduleNum}`;
+      document.getElementById('taskSubtitle').innerHTML = `${COURSES_DATA[state.courseId].title} — ${mod.title}`;
+      document.getElementById('badgeType').innerHTML = isResume ? 'Tugas Resume' : 'Tugas Mandiri';
+      document.getElementById('taskInstruction').innerHTML = isResume ? mod.resumePrompt : mod.taskDescription;
+      document.title = (isResume ? 'Resume' : 'Tugas') + ' - LMS BTQR';
+
+      // Setup view
+      document.getElementById('typeResume').style.display = isResume ? 'block' : 'none';
+      document.getElementById('typeTask').style.display = isResume ? 'none' : 'block';
+
+      // Attach file listener
+      const fileIn = document.getElementById('fileInput');
+      if (fileIn) {
+        fileIn.addEventListener('change', function(e) {
+          if (e.target.files.length > 0) {
+            state.selectedFile = e.target.files[0];
+            showFilePreview();
+          }
+        });
+      }
+
+      checkExistingSubmission();
+    }
+
+    function showFilePreview() {
+      if(!state.selectedFile) return;
+      document.getElementById('uploadArea').style.display = 'none';
+      document.getElementById('filePreview').style.display = 'flex';
+      document.getElementById('fileName').textContent = state.selectedFile.name;
+      document.getElementById('fileSize').textContent = (state.selectedFile.size / 1024 / 1024).toFixed(2) + ' MB';
+    }
+
+    function removeFile() {
+      state.selectedFile = null;
+      document.getElementById('fileInput').value = '';
+      document.getElementById('uploadArea').style.display = 'block';
+      document.getElementById('filePreview').style.display = 'none';
+    }
+
+    function checkExistingSubmission() {
+      const task = LMS.getTask(state.courseId, state.moduleNum, state.type);
+      if (task) {
+        state.submittedTask = task;
+        renderSubmittedView();
+      }
+    }
+
+    function submitTask() {
+      let submitData = {};
+
+      if (state.type === 'resume') {
+        const text = document.getElementById('resumeInput').value;
+        if (!text.trim()) { alert('Mohon isi rangkuman Anda terlebih dahulu.'); return; }
+        submitData = { contentText: text };
+      } else {
+        if (!state.selectedFile) { alert('Mohon pilih file untuk diunggah.'); return; }
+        submitData = { 
+          fileName: state.selectedFile.name,
+          fileSize: state.selectedFile.size,
+          // for simulation
+          contentSim: 'File Uploaded Simulated'
+        };
+      }
+
+      // Save to LMS
+      LMS.saveTask(state.courseId, state.moduleNum, state.type, submitData);
+      LMS.completeActivity(state.courseId, state.moduleNum, state.type);
+
+      // Save a simulated score
+      const simScore = state.type === 'resume' ? 85 : 88;
+      LMS.saveQuizScore(state.courseId, state.moduleNum, state.type, simScore);
+
+      LMS.addNotification({
+        title: state.type === 'resume' ? 'Resume Dikirim' : 'Tugas Dikirim',
+        message: `Pengumpulan berhasil untuk Modul ${state.moduleNum}.`,
+        icon: '<i class="fas fa-file-upload"></i>'
+      });
+
+      alert('Berhasil mengumpulkan jawaban!');
+      checkExistingSubmission();
+    }
+
+    function renderSubmittedView() {
+      document.getElementById('submissionContainer').style.display = 'none';
+      document.getElementById('submittedView').style.display = 'block';
+      
+      const badge = document.getElementById('taskStatusBadge');
+      badge.textContent = 'Sudah Dinilai';
+      badge.className = 'task-status status-badge lulus';
+
+      const d = new Date(state.submittedTask.submittedAt);
+      document.getElementById('submitTime').textContent = d.toLocaleString('id-ID');
+
+      const score = LMS.getQuizScore(state.courseId, state.moduleNum, state.type);
+      document.getElementById('submitScore').textContent = `Skor: ${score || 'Menunggu'} / 100`;
+
+      const box = document.getElementById('submittedContentBox');
+      if (state.type === 'resume') {
+        box.innerHTML = `<p style="white-space:pre-wrap;color:var(--clr-text)">${state.submittedTask.contentText}</p>`;
+      } else {
+        box.innerHTML = `
+          <div style="display:flex;align-items:center;gap:12px">
+            <span style="font-size:2rem">📄</span>
+            <div>
+              <p style="font-weight:600;margin-bottom:4px">${state.submittedTask.fileName}</p>
+              <p style="font-size:0.8rem;color:var(--clr-text-secondary)">Telah diunggah</p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    initTask();
+  </script>
+</body>
+</html>
+

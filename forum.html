@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Forum Diskusi LMS BTQR">
+  <title>LMS BTQR - Bait Tahfidz Al-Qur'an Ridhallah</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-layout">
+    <div class="sidebar-overlay"></div>
+    <aside class="sidebar">
+      <!-- Sidebar content same as others -->
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-icon">ب</div>
+          <div class="brand-text"><h3>LMS BTQR</h3><p>Bahasa Arab</p></div>
+        </div>
+      </div>
+            <nav class="sidebar-nav" style="gap: 4px; display: flex; flex-direction: column;">
+        <a href="dashboard.html" ><span class="nav-icon"><i class="fas fa-th-large"></i></span> Dashboard</a>
+        <a href="profile.html" ><span class="nav-icon"><i class="fas fa-user"></i></span> Profile</a>
+        <a href="#" ><span class="nav-icon"><i class="fas fa-file-signature"></i></span> Pakta Integritas</a>
+        <a href="courses.html" class="active"><span class="nav-icon"><i class="fas fa-book"></i></span> Modul</a>
+        <a href="induksi.html" ><span class="nav-icon"><i class="fas fa-chalkboard-teacher"></i></span> Induksi</a>
+        <a href="tryout.html" ><span class="nav-icon"><i class="fas fa-vial"></i></span> Try Out</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="user-avatar" id="sidebarAvatar">MF</div>
+          <div class="user-info"><h4 id="sidebarName">Muhammad Faqih</h4><p>Peserta Didik</p></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle">☰</button>
+          <div class="breadcrumb">
+            <a href="dashboard.html">Dashboard</a>
+            <span class="sep">›</span>
+            <a href="course-detail.html">Modul Belajar</a>
+            <span class="sep">›</span>
+            <span>Forum Diskusi</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="user-menu">
+            <div class="avatar" id="topbarAvatar">MF</div>
+            <span id="topbarName">Muhammad Faqih</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div class="forum-container animate-fade-up">
+          <div class="forum-header">
+            <h2>💬 Ruang Diskusi Asinkron</h2>
+            <p id="forumSubtitle">Ilmu Nahwu - Modul 1</p>
+          </div>
+
+          <!-- New Post Area -->
+          <div class="card" style="margin-bottom:24px">
+            <div class="card-body">
+              <textarea id="newPostContent" class="task-textarea" rows="3" placeholder="Punya pertanyaan atau diskusi terkait modul ini? Tulis di sini..."></textarea>
+              <div style="text-align:right;margin-top:12px">
+                <button class="btn btn-primary btn-sm" onclick="submitPost()">Posting Diskusi</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Discussion List -->
+          <div id="forumList" class="forum-list">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    let state = {
+      courseId: 'nahwu',
+      moduleNum: 1,
+      posts: []
+    };
+
+    function initForum() {
+      const params = new URLSearchParams(window.location.search);
+      state.courseId = params.get('course') || 'nahwu';
+      state.moduleNum = parseInt(params.get('module')) || 1;
+
+      const mod = getModule(state.courseId, state.moduleNum);
+      if(mod) {
+        document.getElementById('forumSubtitle').textContent = `${COURSES_DATA[state.courseId].title} — ${mod.title}`;
+      }
+
+      loadPosts();
+    }
+
+    function loadPosts() {
+      state.posts = LMS.getForumPosts(state.courseId, state.moduleNum);
+      renderPosts();
+    }
+
+    function renderPosts() {
+      const list = document.getElementById('forumList');
+      if(state.posts.length === 0) {
+        list.innerHTML = '<p style="text-align:center;padding:40px;color:var(--clr-text-light)">Belum ada diskusi. Jadilah yang pertama memulai.</p>';
+        return;
+      }
+
+      let html = '';
+      // Reverse to show newest at bottom or top. Let's do newest at top.
+      const reversed = [...state.posts].reverse();
+
+      reversed.forEach((post, i) => {
+        const originalIndex = state.posts.length - 1 - i;
+        html += `
+          <div class="forum-post">
+            <div class="forum-post-main">
+              <div class="author-avatar ${post.role === 'Dosen' ? 'role-dosen' : ''}">${post.initials}</div>
+              <div class="post-content">
+                <div class="post-meta">
+                  <span class="author-name">${post.author}</span>
+                  <span class="author-role status-badge ${post.role === 'Dosen' ? 'lulus' : 'belum'}">${post.role}</span>
+                  <span class="post-time">${formatDate(post.timestamp)}</span>
+                </div>
+                <div class="post-text">${post.content}</div>
+                <button class="btn-reply" onclick="toggleReplyForm(${originalIndex})">Balas ↵</button>
+              </div>
+            </div>
+
+            <div class="forum-replies">
+              ${(post.replies || []).map(r => `
+                <div class="forum-reply">
+                  <div class="author-avatar small ${r.role === 'Dosen' ? 'role-dosen' : ''}">${r.initials}</div>
+                  <div class="post-content">
+                    <div class="post-meta">
+                      <span class="author-name">${r.author}</span>
+                      <span class="post-time">${formatDate(r.timestamp)}</span>
+                    </div>
+                    <div class="post-text">${r.content}</div>
+                  </div>
+                </div>
+              `).join('')}
+
+              <div id="replyForm_${originalIndex}" class="reply-form-container" style="display:none;margin-top:12px;margin-left:44px">
+                <textarea id="replyInput_${originalIndex}" class="task-textarea" rows="2" placeholder="Tulis balasan..."></textarea>
+                <div style="text-align:right;margin-top:8px">
+                  <button class="btn btn-secondary btn-sm" onclick="submitReply(${originalIndex})">Kirim Balasan</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      list.innerHTML = html;
+    }
+
+    function toggleReplyForm(index) {
+      const form = document.getElementById(`replyForm_${index}`);
+      form.style.display = form.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function submitPost() {
+      const content = document.getElementById('newPostContent').value;
+      if (!content.trim()) return;
+
+      const user = LMS.getUser() || LMS.getDefaultUser();
+      
+      const post = {
+        id: Date.now(),
+        author: user.name,
+        role: user.role,
+        initials: user.initials,
+        content: content,
+        timestamp: new Date().toISOString(),
+        replies: []
+      };
+
+      LMS.saveForumPost(state.courseId, state.moduleNum, post);
+      document.getElementById('newPostContent').value = '';
+      loadPosts();
+    }
+
+    function submitReply(postIndex) {
+      const input = document.getElementById(`replyInput_${postIndex}`);
+      const content = input.value;
+      if (!content.trim()) return;
+
+      const user = LMS.getUser() || LMS.getDefaultUser();
+
+      const reply = {
+        author: user.name,
+        role: user.role,
+        initials: user.initials,
+        content: content,
+        timestamp: new Date().toISOString(),
+      };
+
+      LMS.saveForumReply(state.courseId, state.moduleNum, postIndex, reply);
+      loadPosts();
+    }
+
+    function formatDate(dateString) {
+      const d = new Date(dateString);
+      return d.toLocaleDateString('id-ID') + ' ' + d.toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'});
+    }
+
+    initForum();
+  </script>
+</body>
+</html>
+

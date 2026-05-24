@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Daftar Mata Pelajaran Bahasa Arab - LMS BTQR">
+  <title>LMS BTQR - Bait Tahfidz Al-Qur'an Ridhallah</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-layout">
+    <div class="sidebar-overlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-icon">ب</div>
+          <div class="brand-text">
+            <h3>LMS BTQR</h3>
+            <p>Bahasa Arab</p>
+          </div>
+        </div>
+      </div>
+            <nav class="sidebar-nav" style="gap: 4px; display: flex; flex-direction: column;">
+        <a href="dashboard.html" ><span class="nav-icon"><i class="fas fa-th-large"></i></span> Dashboard</a>
+        <a href="profile.html" ><span class="nav-icon"><i class="fas fa-user"></i></span> Profile</a>
+        <a href="#" ><span class="nav-icon"><i class="fas fa-file-signature"></i></span> Pakta Integritas</a>
+        <a href="courses.html" ><span class="nav-icon"><i class="fas fa-book"></i></span> Modul</a>
+        <a href="induksi.html" ><span class="nav-icon"><i class="fas fa-chalkboard-teacher"></i></span> Induksi</a>
+        <a href="tryout.html" class="active"><span class="nav-icon"><i class="fas fa-vial"></i></span> Try Out</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="user-avatar">MF</div>
+          <div class="user-info"><h4>Muhammad Faqih</h4><p>Peserta Didik</p></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle">☰</button>
+          <div class="breadcrumb">
+            <a href="dashboard.html">Dashboard</a>
+            <span class="sep">›</span>
+            <span>Try Out</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="notif-btn"><i class="fas fa-bell"></i><span class="notif-dot"></span></button>
+          <div class="user-menu">
+            <div class="avatar">MF</div>
+            <span>Muhammad Faqih</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div class="page-header animate-fade-up">
+          <h2><i class="fas fa-vial"></i> Try Out Komprehensif</h2>
+          <div class="search-box">
+            <span class="search-icon"><i class="fas fa-search"></i></span>
+            <input type="text" placeholder="Cari mata pelajaran..." id="searchCourse">
+          </div>
+        </div>
+
+        <div class="course-grid" id="courseGrid">
+          <!-- Single Comprehensive Try Out -->
+          <div class="course-card animate-fade-up delay-1" style="max-width: 600px; margin: 0 auto; grid-column: 1 / -1;">
+            <div class="card-image" style="background: linear-gradient(135deg, #0b6b5c, #074d42); display: flex; align-items: center; justify-content: center; height: 180px; position:relative">
+              <span class="level-badge" style="position:absolute; top:12px; right:12px; background:var(--clr-accent)">Ujian Final</span>
+              <div style="color:white; font-size:72px"><i class="fas fa-bullseye"></i></div>
+            </div>
+            <div class="card-content" style="text-align: center;">
+              <div class="category">Semua Mata Pelajaran Terintegrasi</div>
+              <h3 style="font-size: 1.5rem; margin-bottom: 12px;">Try Out UKMPPG Komprehensif</h3>
+              <p style="font-size: 1.05rem; margin-bottom: 20px;">Satu paket soal komprehensif yang menguji seluruh pembahasan dari semua modul yang pernah dipelajari, mencakup: <b>Nahwu, Shorof, Qira'ah, dan Muhadatsah</b>.</p>
+              
+              <div class="card-meta" style="justify-content: center; margin-top:16px; background: #f8f9fa; padding: 12px; border-radius: 8px;">
+                <span class="modules" style="font-size: 1.1rem; font-weight: 600;"><i class="fas fa-edit"></i> 120 Soal</span>
+                <span style="font-size: 1.1rem; font-weight: 600;"><i class="fas fa-clock"></i> 180 Menit</span>
+              </div>
+            </div>
+            <div style="padding:0 20px 24px">
+              <a href="quiz.html?course=tryout&module=1&type=final" class="btn btn-primary btn-lg" style="width:100%; font-size: 1.1rem;"><i class="fas fa-play-circle"></i> Mulai Ujian Try Out Sekarang</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Simple search filter
+    document.getElementById('searchCourse').addEventListener('input', function() {
+      const query = this.value.toLowerCase();
+      document.querySelectorAll('.course-card').forEach(card => {
+        const title = card.querySelector('h3').textContent.toLowerCase();
+        card.style.display = title.includes(query) ? '' : 'none';
+      });
+    });
+    // Dynamic Progress
+    document.addEventListener('DOMContentLoaded', () => {
+      const nahwuProg = LMS.getCourseProgress('nahwu');
+      const fillNahwu = document.getElementById('prog-nahwu');
+      if(fillNahwu) fillNahwu.setAttribute('data-width', nahwuProg);
+    });
+  </script>
+</body>
+</html>
+

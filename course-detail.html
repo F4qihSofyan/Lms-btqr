@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detail Modul Belajar Ilmu Nahwu - LMS BTQR">
+  <title>LMS BTQR - Bait Tahfidz Al-Qur'an Ridhallah</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-layout">
+    <div class="sidebar-overlay"></div>
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-icon">ب</div>
+          <div class="brand-text"><h3>LMS BTQR</h3><p>Bahasa Arab</p></div>
+        </div>
+      </div>
+            <nav class="sidebar-nav" style="gap: 4px; display: flex; flex-direction: column;">
+        <a href="dashboard.html" ><span class="nav-icon"><i class="fas fa-th-large"></i></span> Dashboard</a>
+        <a href="profile.html" ><span class="nav-icon"><i class="fas fa-user"></i></span> Profile</a>
+        <a href="#" ><span class="nav-icon"><i class="fas fa-file-signature"></i></span> Pakta Integritas</a>
+        <a href="courses.html" class="active"><span class="nav-icon"><i class="fas fa-book"></i></span> Modul</a>
+        <a href="induksi.html" ><span class="nav-icon"><i class="fas fa-chalkboard-teacher"></i></span> Induksi</a>
+        <a href="tryout.html" ><span class="nav-icon"><i class="fas fa-vial"></i></span> Try Out</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="user-avatar" id="sidebarAvatar">MF</div>
+          <div class="user-info"><h4 id="sidebarName">Muhammad Faqih</h4><p>Peserta Didik</p></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle">☰</button>
+          <div class="breadcrumb">
+            <a href="dashboard.html">Dashboard</a>
+            <span class="sep">›</span>
+            <a href="courses.html">Mata Pelajaran</a>
+            <span class="sep">›</span>
+            <span id="bcCourseName">Memuat...</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="notif-btn"><i class="fas fa-bell"></i><span class="notif-dot"></span></button>
+          <div class="user-menu"><div class="avatar" id="topbarAvatar">MF</div><span id="topbarName">Muhammad Faqih</span></div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <!-- Course Hero -->
+        <div class="course-hero animate-fade-up" id="courseHero">
+          <div class="course-category" id="heroCategory">Memuat...</div>
+          <h1 id="heroTitle">Memuat...</h1>
+          <p id="heroDesc">Memuat deskripsi mata pelajaran...</p>
+          <div class="course-stats" id="heroStats">
+            <!-- Stats will be injected here -->
+          </div>
+        </div>
+
+        <!-- Overall Progress -->
+        <div class="card animate-fade-up" style="margin-bottom:24px">
+          <div class="card-body" style="display:flex;align-items:center;gap:20px">
+            <div style="flex:1">
+              <p style="font-size:0.85rem;color:var(--clr-text-secondary);margin-bottom:6px">Progres Keseluruhan</p>
+              <div class="progress-bar" style="height:10px">
+                <div class="progress-fill" id="courseProgressFill" style="height:10px; width:0%"></div>
+              </div>
+            </div>
+            <div style="font-size:1.5rem;font-weight:800;color:var(--clr-primary)" id="courseProgressText">0%</div>
+          </div>
+        </div>
+
+        <!-- Module List -->
+        <div class="module-list" id="moduleListContainer">
+          <!-- Modules will be dynamically injected here -->
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const courseId = urlParams.get('course') || 'nahwu';
+
+    function initCourseDetail() {
+      const course = COURSES_DATA[courseId];
+      if (!course) {
+        document.getElementById('moduleListContainer').innerHTML = '<p>Mata pelajaran tidak ditemukan.</p>';
+        return;
+      }
+
+      // Update Hero
+      document.getElementById('bcCourseName').textContent = course.title;
+      document.getElementById('heroCategory').textContent = course.category;
+      document.getElementById('heroTitle').textContent = course.title;
+      document.getElementById('heroDesc').textContent = course.description;
+      
+      const progressPercent = LMS.getCourseProgress(courseId);
+      document.getElementById('courseProgressFill').style.width = progressPercent + '%';
+      document.getElementById('courseProgressText').textContent = progressPercent + '%';
+
+      document.getElementById('heroStats').innerHTML = `
+        <div class="stat"><i class="fas fa-book-open"></i> ${course.totalModules} Modul</div>
+        <div class="stat"><i class="fas fa-clock"></i> ${course.totalHours} Jam Belajar</div>
+        <div class="stat"><i class="fas fa-edit"></i> ${course.totalModules * 2} Tugas</div>
+        <div class="stat"><i class="fas fa-check-circle"></i> ${progressPercent}% Selesai</div>
+      `;
+      
+      document.title = course.title + ' - LMS BTQR';
+
+      renderModules(course);
+      initModuleAccordion();
+    }
+
+    function renderModules(course) {
+      const container = document.getElementById('moduleListContainer');
+      let html = '';
+      
+      const progress = LMS.getProgress()[courseId]?.modules || {};
+      const scores = LMS.getScores()[courseId] || {};
+
+      for (let i = 1; i <= course.totalModules; i++) {
+        const modData = course.modules[i];
+        const status = progress[i] || { pretest: 'locked', material: 'locked', resume: 'locked', task: 'locked', posttest: 'locked' };
+        
+        // Check if entire module is done
+        const isCompleted = Object.values(status).every(s => s === 'done');
+        // Check if module is locked (pretest locked)
+        const isLocked = status.pretest === 'locked';
+        
+        const isOpenClass = i === 1 || Object.values(status).some(s => s === 'ongoing') ? 'open' : '';
+
+        // Safely check what to render
+        html += `
+          <div class="module-item ${isOpenClass} animate-fade-up delay-${i <= 4 ? i : 4}">
+            <div class="module-header">
+              <div class="module-title">
+                <span class="module-number ${isCompleted ? 'completed' : ''}">${isCompleted ? '✓' : i}</span>
+                <div>
+                  <h4>Modul ${i}: ${modData ? modData.title + ' (' + modData.titleArabic + ')' : 'Topik Belum Tersedia'}</h4>
+                  <p class="module-meta">${modData ? modData.activities : 0} Aktivitas • ${isCompleted ? 'Selesai' : (isLocked ? 'Belum Dimulai' : 'Sedang Berlangsung')}</p>
+                </div>
+              </div>
+              <span class="chevron">▼</span>
+            </div>
+            <div class="module-body">
+              <div class="module-body-inner">
+        `;
+
+        if (isLocked) {
+          html += `<p style="text-align:center;padding:20px;color:var(--clr-text-light)">🔒 Selesaikan modul sebelumnya untuk membuka modul ini.</p>`;
+        } else if (!modData) {
+          html += `<p style="text-align:center;padding:20px;color:var(--clr-text-light)">Konten modul ini sedang dalam persiapan.</p>`;
+        } else {
+          // Render Activities
+          const actLabels = {
+            pretest: { icon: '<i class="fas fa-vial"></i>', type: 'pretest', label: 'Pre-Test Modul ' + i, desc: 'Tes awal pemahaman', link: `quiz.html?course=${courseId}&module=${i}&type=pretest` },
+            material: { icon: '📄', type: 'material', label: 'Materi Belajar', desc: modData.material.duration, link: `material.html?course=${courseId}&module=${i}` },
+            resume: { icon: '<i class="fas fa-edit"></i>', type: 'task', label: 'Resume Materi', desc: 'Buat rangkuman', link: `task-upload.html?course=${courseId}&module=${i}&type=resume` },
+            task: { icon: '📎', type: 'task', label: 'Tugas Formatif ' + i, desc: 'Tugas praktik mandiri', link: `task-upload.html?course=${courseId}&module=${i}&type=task` },
+            posttest: { icon: '<i class="fas fa-bullseye"></i>', type: 'posttest', label: 'Post-Test Modul ' + i, desc: 'Evaluasi akhir modul', link: `quiz.html?course=${courseId}&module=${i}&type=posttest` }
+          };
+
+          const acts = ['pretest', 'material', 'resume', 'task', 'posttest'];
+          acts.forEach(act => {
+            const actData = actLabels[act];
+            const actStatus = status[act];
+            
+            let statusBadge = '';
+            if (actStatus === 'done') {
+              if (act === 'pretest' || act === 'posttest' || act === 'task' || act === 'resume') {
+                const score = scores[i] && scores[i][act] ? scores[i][act] : 100;
+                statusBadge = act === 'material' ? '✓ Selesai' : `✓ ${score}/100`;
+              } else {
+                statusBadge = '✓ Selesai';
+              }
+            } else if (actStatus === 'ongoing') {
+              statusBadge = '<i class="fas fa-hourglass-half"></i> Berlangsung';
+            } else {
+              statusBadge = '🔒 Terkunci';
+            }
+            
+            const isClickable = actStatus !== 'locked';
+            const cursor = isClickable ? 'cursor:pointer' : 'cursor:not-allowed; opacity:0.6';
+            
+            html += `
+              <div class="activity-item" style="${cursor}" onclick="${isClickable ? `window.location.href='${actData.link}'` : ''}">
+                <div class="activity-icon ${actData.type}">${actData.icon}</div>
+                <div class="activity-info">
+                  <h5>${actData.label}</h5>
+                  <p>${actData.desc}</p>
+                </div>
+                <span class="activity-status ${actStatus}">${statusBadge}</span>
+              </div>
+            `;
+          });
+          
+          // Forum Link & Vicon
+          html += `
+              <div class="activity-item" style="cursor:pointer;background:#f8f9fa;margin-top:12px;border-radius:var(--radius-sm);padding:8px 12px;border:none" onclick="window.location.href='forum.html?course=${courseId}&module=${i}'">
+                <div class="activity-icon pretest" style="background:var(--clr-text-secondary);color:white">💬</div>
+                <div class="activity-info">
+                  <h5 style="color:var(--clr-text)">Ruang Diskusi Modul ${i}</h5>
+                  <p>Tanya jawab asinkron dengan dosen</p>
+                </div>
+                <span style="font-size:0.85rem;color:var(--clr-primary);font-weight:600">Buka →</span>
+              </div>
+              
+              <div class="activity-item" style="cursor:pointer;background:#eef7fe;margin-top:8px;border-radius:var(--radius-sm);padding:8px 12px;border:none" onclick="window.open('https://zoom.us', '_blank')">
+                <div class="activity-icon pretest" style="background:#2D8CFF;color:white">📹</div>
+                <div class="activity-info">
+                  <h5 style="color:var(--clr-text)">Sesi Sinkronus (Tatap Muka Maya)</h5>
+                  <p>Klik untuk bergabung via Zoom Meeting</p>
+                </div>
+                <span style="font-size:0.85rem;color:#2D8CFF;font-weight:600">Gabung Zoom ↗</span>
+              </div>
+          `;
+        }
+
+        html += `
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    initCourseDetail();
+  </script>
+</body>
+</html>
+

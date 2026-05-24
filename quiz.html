@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ujian CBT LMS BTQR - Bimbingan Belajar Bahasa Arab">
+  <title>LMS BTQR - Bait Tahfidz Al-Qur'an Ridhallah</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-layout">
+    <div class="sidebar-overlay"></div>
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-icon">ب</div>
+          <div class="brand-text"><h3>LMS BTQR</h3><p>Bahasa Arab</p></div>
+        </div>
+      </div>
+            <nav class="sidebar-nav" style="gap: 4px; display: flex; flex-direction: column;">
+        <a href="dashboard.html" ><span class="nav-icon"><i class="fas fa-th-large"></i></span> Dashboard</a>
+        <a href="profile.html" ><span class="nav-icon"><i class="fas fa-user"></i></span> Profile</a>
+        <a href="#" ><span class="nav-icon"><i class="fas fa-file-signature"></i></span> Pakta Integritas</a>
+        <a href="courses.html" class="active"><span class="nav-icon"><i class="fas fa-book"></i></span> Modul</a>
+        <a href="induksi.html" ><span class="nav-icon"><i class="fas fa-chalkboard-teacher"></i></span> Induksi</a>
+        <a href="tryout.html" ><span class="nav-icon"><i class="fas fa-vial"></i></span> Try Out</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="user-avatar" id="sidebarAvatar">MF</div>
+          <div class="user-info"><h4 id="sidebarName">Muhammad Faqih</h4><p>Peserta Didik</p></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle">☰</button>
+          <div class="breadcrumb">
+            <a href="dashboard.html">Dashboard</a>
+            <span class="sep">›</span>
+            <a href="course-detail.html">Modul Belajar</a>
+            <span class="sep">›</span>
+            <span id="quizBreadcrumb">Ujian</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="quiz-timer-display" id="quizTimerDisplay">
+            <span class="timer-icon"><i class="fas fa-clock"></i></span>
+            <span class="timer-value" id="timerValue">15:00</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <!-- Quiz Start Screen -->
+        <div id="quizStart" class="quiz-start-screen animate-fade-up">
+          <div class="quiz-start-card">
+            <div class="quiz-start-icon"><i class="fas fa-vial"></i></div>
+            <h2 id="quizTitle">Pre-Test Modul 1</h2>
+            <p id="quizSubtitle">Ilmu Nahwu - Pengantar</p>
+            <div class="quiz-info-grid">
+              <div class="quiz-info-item">
+                <span class="info-label">Jumlah Soal</span>
+                <span class="info-value" id="infoQuestions">10</span>
+              </div>
+              <div class="quiz-info-item">
+                <span class="info-label">Waktu</span>
+                <span class="info-value" id="infoDuration">15 Menit</span>
+              </div>
+              <div class="quiz-info-item">
+                <span class="info-label">Nilai Minimum</span>
+                <span class="info-value" id="infoPassing">70</span>
+              </div>
+              <div class="quiz-info-item">
+                <span class="info-label">Tipe</span>
+                <span class="info-value" id="infoType">Pilihan Ganda</span>
+              </div>
+            </div>
+            <div class="quiz-rules">
+              <h4>📌 Peraturan Ujian:</h4>
+              <ul class="rules-list">
+              <li>Soal akan diurutkan secara sistematis (fixed sequence)</li>
+              <li>Setelah waktu habis, jawaban akan otomatis dikumpulkan</li>
+              <li>Anda dapat menavigasi antar soal dengan tombol nomor</li>
+              <li>Pastikan koneksi internet stabil</li>
+              <li>Batas minimum kelulusan: <b>75</b></li>
+            </ul>
+            </div>
+            <button class="btn btn-primary btn-lg" onclick="startQuiz()"><i class="fas fa-play-circle"></i> Mulai Ujian</button>
+          </div>
+        </div>
+
+        <!-- Quiz Active Screen -->
+        <div id="quizActive" class="quiz-active-screen" style="display:none">
+          <!-- Question Navigation Map -->
+          <div class="quiz-map-bar animate-fade-up">
+            <div class="quiz-map-label">Navigasi Soal:</div>
+            <div class="quiz-map" id="quizMap"></div>
+          </div>
+
+          <!-- Question Card -->
+          <div class="quiz-question-card animate-fade-up">
+            <div class="question-header">
+              <span class="question-number" id="questionNumber">Soal 1 dari 10</span>
+              <span class="question-status" id="questionStatus">Belum dijawab</span>
+            </div>
+            <div class="question-body">
+              <p class="question-text" id="questionText">Loading...</p>
+              <div class="options-list" id="optionsList"></div>
+            </div>
+            <div class="question-footer">
+              <button class="btn btn-outline btn-sm" id="btnPrev" onclick="prevQuestion()">← Sebelumnya</button>
+              <div class="question-counter">
+                <span id="answeredCount">0</span> / <span id="totalCount">10</span> dijawab
+              </div>
+              <button class="btn btn-secondary btn-sm" id="btnNext" onclick="nextQuestion()">Selanjutnya →</button>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="quiz-submit-area" style="text-align:center;margin-top:20px">
+            <button class="btn btn-primary btn-lg" onclick="confirmSubmit()" id="btnSubmit"><i class="fas fa-file-upload"></i> Kumpulkan Jawaban</button>
+          </div>
+        </div>
+
+        <!-- Quiz Result Screen -->
+        <div id="quizResult" class="quiz-result-screen" style="display:none">
+          <div class="result-card animate-fade-up">
+            <div class="result-icon" id="resultIcon"><i class="fas fa-check-circle"></i></div>
+            <h2 id="resultTitle">Selamat!</h2>
+            <p id="resultSubtitle">Anda telah menyelesaikan ujian</p>
+            
+            <div class="result-score-circle">
+              <div class="score-circle" id="scoreCircle">
+                <span class="score-value" id="scoreValue">90</span>
+                <span class="score-label">dari 100</span>
+              </div>
+            </div>
+
+            <div class="result-stats">
+              <div class="result-stat">
+                <span class="stat-num" id="correctCount">9</span>
+                <span class="stat-label">Benar</span>
+              </div>
+              <div class="result-stat">
+                <span class="stat-num" id="wrongCount">1</span>
+                <span class="stat-label">Salah</span>
+              </div>
+              <div class="result-stat">
+                <span class="stat-num" id="timeTaken">12:30</span>
+                <span class="stat-label">Waktu</span>
+              </div>
+              <div class="result-stat">
+                <span class="stat-num" id="passStatus">LULUS</span>
+                <span class="stat-label">Status</span>
+              </div>
+            </div>
+
+            <div class="result-actions">
+              <button class="btn btn-outline" onclick="showReview()"><i class="fas fa-book-open"></i> Lihat Pembahasan</button>
+              <a href="course-detail.html" class="btn btn-secondary">← Kembali ke Modul</a>
+            </div>
+          </div>
+
+          <!-- Review Section -->
+          <div id="reviewSection" style="display:none;margin-top:24px">
+            <div class="card animate-fade-up">
+              <div class="card-header">
+                <h3><i class="fas fa-book-open"></i> Pembahasan Jawaban</h3>
+              </div>
+              <div class="card-body" id="reviewBody"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // ---- Quiz State ----
+    let quizState = {
+      courseId: 'nahwu',
+      moduleNum: 1,
+      type: 'pretest',
+      questions: [],
+      answers: {},
+      currentQuestion: 0,
+      startTime: null,
+      timerInterval: null,
+      timeLeft: 0,
+      submitted: false,
+    };
+
+    // ---- Parse URL params ----
+    function parseParams() {
+      const params = new URLSearchParams(window.location.search);
+      quizState.courseId = params.get('course') || 'nahwu';
+      quizState.moduleNum = parseInt(params.get('module')) || 1;
+      quizState.type = params.get('type') || 'pretest';
+    }
+
+    // ---- Initialize quiz info ----
+    function initQuizInfo() {
+      parseParams();
+      const quiz = getQuiz(quizState.courseId, quizState.moduleNum, quizState.type);
+      const mod = getModule(quizState.courseId, quizState.moduleNum);
+      
+      if (!quiz) {
+        document.getElementById('quizTitle').textContent = 'Quiz tidak ditemukan';
+        return;
+      }
+
+      document.getElementById('quizTitle').textContent = quiz.title;
+      document.getElementById('quizSubtitle').textContent = `${COURSES_DATA[quizState.courseId]?.title || ''} — Modul ${quizState.moduleNum}`;
+      document.getElementById('infoQuestions').textContent = quiz.questions.length;
+      document.getElementById('infoDuration').textContent = Math.floor(quiz.duration / 60) + ' Menit';
+      document.getElementById('infoPassing').textContent = quiz.passingScore;
+      document.getElementById('quizBreadcrumb').textContent = quiz.title;
+      document.title = quiz.title + ' - LMS BTQR';
+
+      quizState.timeLeft = quiz.duration;
+
+      // Check if already completed
+      const existingScore = LMS.getQuizScore(quizState.courseId, quizState.moduleNum, quizState.type);
+      if (existingScore !== null) {
+        document.querySelector('.quiz-rules').innerHTML += `
+          <div style="margin-top:12px;padding:12px 16px;background:var(--clr-accent-light);border-radius:var(--radius-sm);color:var(--clr-accent);font-weight:600;font-size:0.88rem">
+            ⚠️ Anda sudah pernah mengerjakan ujian ini. Skor sebelumnya: ${existingScore}/100. Mengerjakan ulang akan mengganti skor lama.
+          </div>
+        `;
+      }
+    }
+
+    // ---- Shuffle array (Fisher-Yates) ----
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // ---- Start Quiz ----
+    function startQuiz() {
+      const quiz = getQuiz(quizState.courseId, quizState.moduleNum, quizState.type);
+      if (!quiz) return;
+
+      // Shuffle questions only if not Try Out
+      if (quizState.courseId === 'tryout') {
+        quizState.questions = quiz.questions.map((q, i) => ({ ...q, originalIndex: i }));
+      } else {
+        quizState.questions = shuffle(quiz.questions.map((q, i) => ({ ...q, originalIndex: i })));
+      }
+      quizState.answers = {};
+      quizState.currentQuestion = 0;
+      quizState.startTime = Date.now();
+      quizState.submitted = false;
+
+      document.getElementById('quizStart').style.display = 'none';
+      document.getElementById('quizActive').style.display = 'block';
+      document.getElementById('quizTimerDisplay').style.display = 'flex';
+
+      document.getElementById('totalCount').textContent = quizState.questions.length;
+
+      buildQuizMap();
+      renderQuestion();
+      startTimer();
+    }
+
+    // ---- Timer ----
+    function startTimer() {
+      updateTimerDisplay();
+      quizState.timerInterval = setInterval(() => {
+        quizState.timeLeft--;
+        updateTimerDisplay();
+        if (quizState.timeLeft <= 0) {
+          clearInterval(quizState.timerInterval);
+          submitQuiz(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(quizState.timeLeft / 60);
+      const s = quizState.timeLeft % 60;
+      const display = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      document.getElementById('timerValue').textContent = display;
+      
+      const el = document.getElementById('quizTimerDisplay');
+      if (quizState.timeLeft <= 60) {
+        el.classList.add('danger');
+      } else if (quizState.timeLeft <= 180) {
+        el.classList.add('warning');
+      }
+    }
+
+    // ---- Question Map ----
+    function buildQuizMap() {
+      const map = document.getElementById('quizMap');
+      map.innerHTML = '';
+      quizState.questions.forEach((_, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'map-btn';
+        btn.textContent = i + 1;
+        btn.onclick = () => goToQuestion(i);
+        map.appendChild(btn);
+      });
+      updateMapHighlight();
+    }
+
+    function updateMapHighlight() {
+      const btns = document.querySelectorAll('.map-btn');
+      btns.forEach((btn, i) => {
+        btn.classList.remove('active', 'answered');
+        if (i === quizState.currentQuestion) btn.classList.add('active');
+        if (quizState.answers[i] !== undefined) btn.classList.add('answered');
+      });
+    }
+
+    // ---- Render Question ----
+    function renderQuestion() {
+      const q = quizState.questions[quizState.currentQuestion];
+      const idx = quizState.currentQuestion;
+
+      document.getElementById('questionNumber').textContent = `Soal ${idx + 1} dari ${quizState.questions.length}`;
+      document.getElementById('questionText').textContent = q.q;
+      document.getElementById('questionStatus').innerHTML = quizState.answers[idx] !== undefined ? '<i class="fas fa-check-circle"></i> Sudah dijawab' : '<i class="fas fa-hourglass-half"></i> Belum dijawab';
+      document.getElementById('questionStatus').className = quizState.answers[idx] !== undefined ? 'question-status answered' : 'question-status';
+
+      const optList = document.getElementById('optionsList');
+      optList.innerHTML = '';
+      const labels = ['A', 'B', 'C', 'D'];
+      q.options.forEach((opt, oi) => {
+        const div = document.createElement('div');
+        div.className = 'option-item' + (quizState.answers[idx] === oi ? ' selected' : '');
+        div.innerHTML = `<span class="option-label">${labels[oi]}</span><span class="option-text">${opt}</span>`;
+        div.onclick = () => selectAnswer(oi);
+        optList.appendChild(div);
+      });
+
+      // Update nav buttons
+      document.getElementById('btnPrev').style.visibility = idx === 0 ? 'hidden' : 'visible';
+      document.getElementById('btnNext').textContent = idx === quizState.questions.length - 1 ? 'Selesai →' : 'Selanjutnya →';
+
+      // Update answered count
+      document.getElementById('answeredCount').textContent = Object.keys(quizState.answers).length;
+
+      updateMapHighlight();
+    }
+
+    // ---- Select Answer ----
+    function selectAnswer(optionIndex) {
+      quizState.answers[quizState.currentQuestion] = optionIndex;
+      renderQuestion();
+    }
+
+    // ---- Navigation ----
+    function nextQuestion() {
+      if (quizState.currentQuestion < quizState.questions.length - 1) {
+        quizState.currentQuestion++;
+        renderQuestion();
+      } else {
+        confirmSubmit();
+      }
+    }
+
+    function prevQuestion() {
+      if (quizState.currentQuestion > 0) {
+        quizState.currentQuestion--;
+        renderQuestion();
+      }
+    }
+
+    function goToQuestion(index) {
+      quizState.currentQuestion = index;
+      renderQuestion();
+    }
+
+    // ---- Submit ----
+    function confirmSubmit() {
+      const unanswered = quizState.questions.length - Object.keys(quizState.answers).length;
+      if (unanswered > 0) {
+        lmsConfirm('Masih ada ' + unanswered + ' soal yang belum dijawab. Yakin ingin mengumpulkan?', () => {
+          submitQuiz(false);
+        });
+      } else {
+        lmsConfirm('Semua soal telah dijawab. Yakin ingin mengumpulkan sekarang?', () => {
+          submitQuiz(false);
+        });
+      }
+    }
+
+    function submitQuiz(autoSubmit) {
+      try {
+        if (quizState.submitted) return;
+        quizState.submitted = true;
+
+        clearInterval(quizState.timerInterval);
+
+        // Calculate score
+        let correct = 0;
+        quizState.questions.forEach((q, i) => {
+          if (quizState.answers[i] === q.correct) correct++;
+        });
+
+        const total = quizState.questions.length;
+        const score = Math.round((correct / total) * 100);
+        const timeTaken = Math.floor((Date.now() - quizState.startTime) / 1000);
+        const quiz = getQuiz(quizState.courseId, quizState.moduleNum, quizState.type);
+        const passed = score >= (quiz?.passingScore || 70);
+
+        // Save score
+        LMS.saveQuizScore(quizState.courseId, quizState.moduleNum, quizState.type, score);
+        
+        // Update progress
+        LMS.completeActivity(quizState.courseId, quizState.moduleNum, quizState.type);
+
+        let title = 'Ujian Selesai';
+        let message = `Skor Anda ${score}/100 — ${passed ? 'LULUS' : 'TIDAK LULUS'}`;
+        
+        if (quizState.courseId === 'tryout') {
+          title = 'Try Out Selesai';
+          message = `Try Out Komprehensif: Skor Anda ${score}/100 — ${passed ? 'LULUS' : 'TIDAK LULUS'}`;
+        } else {
+          title = `${quizState.type === 'pretest' ? 'Pre-Test' : 'Post-Test'} Selesai`;
+          message = `Modul ${quizState.moduleNum}: Skor Anda ${score}/100 — ${passed ? 'LULUS' : 'TIDAK LULUS'}`;
+        }
+
+        // Add notification
+        LMS.addNotification({
+          title: title,
+          message: message,
+          icon: passed ? '<i class="fas fa-check-circle"></i>' : '<i class="fas fa-edit"></i>',
+        });
+
+        // Show result
+        showResult(correct, total - correct, score, timeTaken, passed, autoSubmit);
+      } catch (err) {
+        alert("Terjadi kesalahan sistem saat menyimpan jawaban: " + err.message);
+        console.error(err);
+        quizState.submitted = false; // allow retry
+      }
+    }
+
+    function showResult(correct, wrong, score, timeTaken, passed, autoSubmit) {
+      document.getElementById('quizActive').style.display = 'none';
+      document.getElementById('quizTimerDisplay').style.display = 'none';
+      document.getElementById('quizResult').style.display = 'block';
+
+      document.getElementById('resultIcon').innerHTML = passed ? '<i class="fas fa-check-circle"></i>' : '<i class="fas fa-times-circle"></i>';
+      document.getElementById('resultTitle').textContent = passed ? 'Selamat! Anda Lulus!' : 'Belum Lulus';
+      document.getElementById('resultSubtitle').textContent = autoSubmit 
+        ? 'Waktu habis — jawaban telah dikumpulkan otomatis.' 
+        : 'Anda telah menyelesaikan ujian.';
+
+      document.getElementById('scoreValue').textContent = score;
+      document.getElementById('correctCount').textContent = correct;
+      document.getElementById('wrongCount').textContent = wrong;
+      
+      const m = Math.floor(timeTaken / 60);
+      const s = timeTaken % 60;
+      document.getElementById('timeTaken').textContent = `${m}:${String(s).padStart(2, '0')}`;
+      
+      document.getElementById('passStatus').textContent = passed ? 'LULUS' : 'TIDAK LULUS';
+      document.getElementById('passStatus').style.color = passed ? 'var(--clr-success)' : 'var(--clr-danger)';
+
+      const circle = document.getElementById('scoreCircle');
+      circle.style.borderColor = passed ? 'var(--clr-success)' : 'var(--clr-danger)';
+    }
+
+    // ---- Review ----
+    function showReview() {
+      const section = document.getElementById('reviewSection');
+      section.style.display = 'block';
+      const body = document.getElementById('reviewBody');
+      const labels = ['A', 'B', 'C', 'D'];
+
+      let html = '';
+      quizState.questions.forEach((q, i) => {
+        const userAnswer = quizState.answers[i];
+        const isCorrect = userAnswer === q.correct;
+        html += `
+          <div class="review-item ${isCorrect ? 'correct' : 'wrong'}">
+            <div class="review-header">
+              <span class="review-num">${i + 1}</span>
+              <span class="review-status">${isCorrect ? '<i class="fas fa-check-circle"></i> Benar' : '<i class="fas fa-times-circle"></i> Salah'}</span>
+            </div>
+            <p class="review-question">${q.q}</p>
+            <div class="review-options">
+              ${q.options.map((opt, oi) => `
+                <div class="review-option ${oi === q.correct ? 'correct-answer' : ''} ${oi === userAnswer && !isCorrect ? 'wrong-answer' : ''}">
+                  <span class="option-label">${labels[oi]}</span> ${opt}
+                  ${oi === q.correct ? ' <i class="fas fa-check-circle"></i>' : ''}
+                  ${oi === userAnswer && !isCorrect ? ' <i class="fas fa-times-circle"></i> (jawaban Anda)' : ''}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      body.innerHTML = html;
+      section.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ---- Init ----
+    initQuizInfo();
+  </script>
+</body>
+</html>
+

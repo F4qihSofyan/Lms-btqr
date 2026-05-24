@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Monitoring Mahasiswa - Admin LMS BTQR">
+  <title>LMS BTQR - Bait Tahfidz Al-Qur'an Ridhallah</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-layout">
+    <div class="sidebar-overlay"></div>
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-icon">ب</div>
+          <div class="brand-text"><h3>LMS BTQR</h3><p>Admin Portal</p></div>
+        </div>
+      </div>
+      <nav class="sidebar-nav" style="gap: 4px; display: flex; flex-direction: column;">
+        <a href="admin-dashboard.html"><i class="fas fa-chart-line nav-icon"></i> Dashboard</a>
+        <a href="admin-students.html" class="active"><i class="fas fa-users nav-icon"></i> Monitoring Siswa</a>
+        <a href="admin-courses.html"><i class="fas fa-book nav-icon"></i> Manajemen Modul</a>
+        <a href="#"><i class="fas fa-award nav-icon"></i> Rekap Nilai</a>
+        <a href="#"><i class="fas fa-cog nav-icon"></i> Pengaturan</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="user-avatar">AR</div>
+          <div class="user-info"><h4>Admin BTQR</h4><p>Administrator</p></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+          <div class="breadcrumb">
+            <a href="admin-dashboard.html">Admin Dashboard</a>
+            <span class="sep">›</span>
+            <span>Monitoring Mahasiswa</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="user-menu">
+            <div class="avatar">AR</div>
+            <span>Admin BTQR</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div class="page-header animate-fade-up">
+           <h2><i class="fas fa-users"></i> Database Mahasiswa</h2>
+           <div class="search-box">
+             <i class="fas fa-search search-icon"></i>
+             <input type="text" placeholder="Cari nama atau kelas..." id="searchStudent">
+           </div>
+        </div>
+
+        <div class="card animate-fade-up" style="margin-top:20px">
+          <div class="card-body" style="padding:0">
+            <div style="overflow-x:auto">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>ID Account</th>
+                    <th>Nama Lengkap</th>
+                    <th>Kelas</th>
+                    <th>Progres (%)</th>
+                    <th>Total Jam Online</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="studentTableBody">
+                  <!-- Dynamic rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <style>
+    .admin-table { width: 100%; border-collapse: collapse; min-width: 800px; }
+    .admin-table th { text-align: left; padding: 16px; background: #f8f9fa; border-bottom: 2px solid #eee; color: var(--clr-text-light); }
+    .admin-table td { padding: 16px; border-bottom: 1px solid #eee; vertical-align: middle; }
+    .status-badge.online { background: #e8f8f0; color: #27ae60; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+    .status-badge.offline { background: #f4f4f4; color: #888; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+  </style>
+
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const students = LMS.getStudentList();
+      const tbody = document.getElementById('studentTableBody');
+      
+      function renderTable(data) {
+        tbody.innerHTML = '';
+        data.forEach(s => {
+          const tr = document.createElement('tr');
+          const isOnline = s.lastActive === 'Sekarang';
+          tr.innerHTML = `
+            <td style="font-family:monospace; color:var(--clr-primary)">BTQR-2026-0${s.id}</td>
+            <td style="font-weight:600">${s.name}</td>
+            <td>${s.class}</td>
+            <td>
+              <div style="display:flex; align-items:center; gap:10px">
+                <div style="flex:1; height:6px; background:#eee; border-radius:10px; overflow:hidden">
+                  <div style="width:${s.progress}%; height:100%; background:var(--clr-primary)"></div>
+                </div>
+                <span>${s.progress}%</span>
+              </div>
+            </td>
+            <td><i class="fas fa-clock" style="color:#aaa; margin-right:5px"></i> ${s.onlineTime}</td>
+            <td><span class="status-badge ${isOnline ? 'online' : 'offline'}">${isOnline ? 'Active Now' : s.lastActive}</span></td>
+            <td>
+              <button class="btn btn-sm btn-outline" onclick="showNotification('Detail mahasiswa dalam pengembangan.', 'info')">Detail</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      renderTable(students);
+
+      // Search functionality
+      document.getElementById('searchStudent').addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase();
+        const filtered = students.filter(s => 
+          s.name.toLowerCase().includes(query) || 
+          s.class.toLowerCase().includes(query)
+        );
+        renderTable(filtered);
+      });
+    });
+  </script>
+</body>
+</html>
+

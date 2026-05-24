@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Daftar Mata Pelajaran Bahasa Arab - LMS BTQR">
+  <title>LMS BTQR - Bait Tahfidz Al-Qur'an Ridhallah</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-layout">
+    <div class="sidebar-overlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-icon">ب</div>
+          <div class="brand-text">
+            <h3>LMS BTQR</h3>
+            <p>Bahasa Arab</p>
+          </div>
+        </div>
+      </div>
+            <nav class="sidebar-nav" style="gap: 4px; display: flex; flex-direction: column;">
+        <a href="dashboard.html" ><span class="nav-icon"><i class="fas fa-th-large"></i></span> Dashboard</a>
+        <a href="profile.html" ><span class="nav-icon"><i class="fas fa-user"></i></span> Profile</a>
+        <a href="#" ><span class="nav-icon"><i class="fas fa-file-signature"></i></span> Pakta Integritas</a>
+        <a href="courses.html" class="active"><span class="nav-icon"><i class="fas fa-book"></i></span> Modul</a>
+        <a href="induksi.html" ><span class="nav-icon"><i class="fas fa-chalkboard-teacher"></i></span> Induksi</a>
+        <a href="tryout.html" ><span class="nav-icon"><i class="fas fa-vial"></i></span> Try Out</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="user-avatar">MF</div>
+          <div class="user-info"><h4>Muhammad Faqih</h4><p>Peserta Didik</p></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle">☰</button>
+          <div class="breadcrumb">
+            <a href="dashboard.html">Dashboard</a>
+            <span class="sep">›</span>
+            <span>Mata Pelajaran</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="notif-btn"><i class="fas fa-bell"></i><span class="notif-dot"></span></button>
+          <div class="user-menu">
+            <div class="avatar">MF</div>
+            <span>Muhammad Faqih</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div class="page-header animate-fade-up">
+          <h2><i class="fas fa-book"></i> Mata Pelajaran</h2>
+          <div class="search-box">
+            <span class="search-icon"><i class="fas fa-search"></i></span>
+            <input type="text" placeholder="Cari mata pelajaran..." id="searchCourse">
+          </div>
+        </div>
+
+        <div class="course-grid" id="courseGrid">
+          <div class="course-card animate-fade-up delay-1">
+            <div class="card-image">
+              <img src="assets/images/course-nahwu.png" alt="Ilmu Nahwu">
+              <span class="level-badge">Mutawassith</span>
+            </div>
+            <div class="card-content">
+              <div class="category">Tata Bahasa</div>
+              <h3>Ilmu Nahwu (النحو)</h3>
+              <p>Pelajari tata bahasa Arab meliputi i'rab dan kedudukan kata dalam kalimat.</p>
+              <div class="progress-bar" style="margin-bottom:16px">
+                <div class="progress-fill" id="prog-nahwu" data-width="0"></div>
+              </div>
+              <div class="card-meta">
+                <span class="modules"><i class="fas fa-book-open"></i> 8 Modul</span>
+                <span><i class="fas fa-clock"></i> 24 Jam Belajar</span>
+              </div>
+            </div>
+            <div style="padding:0 20px 20px">
+              <a href="course-detail.html" class="btn btn-secondary btn-sm" style="width:100%">Lanjutkan Belajar →</a>
+            </div>
+          </div>
+
+          <div class="course-card animate-fade-up delay-2">
+            <div class="card-image">
+              <img src="assets/images/course-qiraah.png" alt="Qira'ah">
+              <span class="level-badge">Mutaqaddim</span>
+            </div>
+            <div class="card-content">
+              <div class="category">Keterampilan Membaca</div>
+              <h3>Qira'ah - Membaca (القراءة)</h3>
+              <p>Tingkatkan kemampuan membaca teks Arab dari level dasar hingga sastra.</p>
+              <div class="progress-bar" style="margin-bottom:16px"><div class="progress-fill" id="prog-qiraah" data-width="0"></div></div>
+              <div class="card-meta">
+                <span class="modules"><i class="fas fa-book-open"></i> 6 Modul</span>
+                <span><i class="fas fa-clock"></i> 18 Jam Belajar</span>
+              </div>
+            </div>
+            <div style="padding:0 20px 20px">
+              <a href="#" class="btn btn-secondary btn-sm" style="width:100%">Lanjutkan Belajar →</a>
+            </div>
+          </div>
+
+          <div class="course-card animate-fade-up delay-3">
+            <div class="card-image">
+              <img src="assets/images/course-nahwu.png" alt="Ilmu Shorof">
+              <span class="level-badge">Mubtadi'</span>
+            </div>
+            <div class="card-content">
+              <div class="category">Morfologi</div>
+              <h3>Ilmu Shorof (الصرف)</h3>
+              <p>Pelajari perubahan bentuk kata Arab (tashrif), wazan, dan derivasinya.</p>
+              <div class="progress-bar" style="margin-bottom:16px">
+                <div class="progress-fill orange" data-width="33"></div>
+              </div>
+              <div class="card-meta">
+                <span class="modules"><i class="fas fa-book-open"></i> 6 Modul</span>
+                <span><i class="fas fa-clock"></i> 20 Jam Belajar</span>
+              </div>
+            </div>
+            <div style="padding:0 20px 20px">
+              <a href="#" class="btn btn-secondary btn-sm" style="width:100%">Lanjutkan Belajar →</a>
+            </div>
+          </div>
+
+          <div class="course-card animate-fade-up delay-4">
+            <div class="card-image">
+              <img src="assets/images/course-qiraah.png" alt="Muhadatsah">
+              <span class="level-badge">Mutawassith</span>
+            </div>
+            <div class="card-content">
+              <div class="category">Keterampilan Berbicara</div>
+              <h3>Muhadatsah - Percakapan</h3>
+              <p>Latih percakapan bahasa Arab sehari-hari dengan berbagai tema interaktif.</p>
+              <div class="progress-bar" style="margin-bottom:16px"><div class="progress-fill" data-width="50"></div></div>
+              <div class="card-meta">
+                <span class="modules"><i class="fas fa-book-open"></i> 8 Modul</span>
+                <span><i class="fas fa-clock"></i> 22 Jam Belajar</span>
+              </div>
+            </div>
+            <div style="padding:0 20px 20px">
+              <a href="#" class="btn btn-secondary btn-sm" style="width:100%">Lanjutkan Belajar →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Simple search filter
+    document.getElementById('searchCourse').addEventListener('input', function() {
+      const query = this.value.toLowerCase();
+      document.querySelectorAll('.course-card').forEach(card => {
+        const title = card.querySelector('h3').textContent.toLowerCase();
+        card.style.display = title.includes(query) ? '' : 'none';
+      });
+    });
+    // Dynamic Progress
+    document.addEventListener('DOMContentLoaded', () => {
+      const nahwuProg = LMS.getCourseProgress('nahwu');
+      const fillNahwu = document.getElementById('prog-nahwu');
+      if(fillNahwu) fillNahwu.setAttribute('data-width', nahwuProg);
+    });
+  </script>
+</body>
+</html>
+

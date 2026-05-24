@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard Admin LMS BTQR - Monitoring & Manajemen Pembelajaran">
+  <title>LMS BTQR - Bait Tahfidz Al-Qur'an Ridhallah</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-layout">
+    <div class="sidebar-overlay"></div>
+    <!-- Admin Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-icon">ب</div>
+          <div class="brand-text"><h3>LMS BTQR</h3><p>Admin Portal</p></div>
+        </div>
+      </div>
+      <nav class="sidebar-nav" style="gap: 4px; display: flex; flex-direction: column;">
+        <a href="admin-dashboard.html" class="active"><i class="fas fa-chart-line nav-icon"></i> Dashboard</a>
+        <a href="admin-students.html"><i class="fas fa-users nav-icon"></i> Monitoring Siswa</a>
+        <a href="admin-courses.html"><i class="fas fa-book nav-icon"></i> Manajemen Modul</a>
+        <a href="#"><i class="fas fa-award nav-icon"></i> Rekap Nilai</a>
+        <a href="#"><i class="fas fa-cog nav-icon"></i> Pengaturan</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="user-avatar">AR</div>
+          <div class="user-info"><h4>Admin BTQR</h4><p>Administrator</p></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+          <div class="breadcrumb">
+            <span>Admin Dashboard</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="notif-btn"><i class="fas fa-bell"></i><span class="notif-dot"></span></button>
+          <div class="user-menu">
+            <div class="avatar">AR</div>
+            <span>Admin BTQR</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div class="welcome-banner animate-fade-up" style="background: linear-gradient(135deg, #074d42, #0b6b5c);">
+          <h2>Dashboard Monitoring Dosen</h2>
+          <p>Selamat datang di sistem manajemen pembelajaran Bait Tahfidz Al-Qur'an Ridhallah.</p>
+        </div>
+
+        <!-- Admin Stats Grid -->
+        <div class="stats-grid">
+          <div class="stat-card animate-fade-up delay-1">
+            <div class="stat-icon blue"><i class="fas fa-user-graduate"></i></div>
+            <div class="stat-value" id="totalStudents">0</div>
+            <div class="stat-label">Total Mahasiswa</div>
+          </div>
+          <div class="stat-card animate-fade-up delay-2">
+            <div class="stat-icon green"><i class="fas fa-tasks"></i></div>
+            <div class="stat-value" id="avgProgress">0%</div>
+            <div class="stat-label">Rata-rata Progres</div>
+          </div>
+          <div class="stat-card animate-fade-up delay-3">
+            <div class="stat-icon orange"><i class="fas fa-signal"></i></div>
+            <div class="stat-value" id="activeNow">0</div>
+            <div class="stat-label">Siswa Aktif (Hari Ini)</div>
+          </div>
+          <div class="stat-card animate-fade-up delay-4">
+            <div class="stat-icon red"><i class="fas fa-exclamation-circle"></i></div>
+            <div class="stat-value" id="pendingTasks">0</div>
+            <div class="stat-label">Tugas Belum Dinilai</div>
+          </div>
+        </div>
+
+        <div class="content-grid" style="grid-template-columns: 2fr 1fr;">
+          <!-- Active Students Table -->
+          <div class="card animate-fade-up">
+            <div class="card-header">
+              <h3><i class="fas fa-users"></i> Ringkasan Progres Siswa</h3>
+              <a href="admin-students.html" class="card-action">Lihat Semua →</a>
+            </div>
+            <div class="card-body" style="padding:0">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Siswa</th>
+                    <th>Kelas</th>
+                    <th>Progres</th>
+                    <th>Terakhir Aktif</th>
+                  </tr>
+                </thead>
+                <tbody id="studentSummaryBody">
+                  <!-- Dynamic -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Shortcuts -->
+          <div class="card animate-fade-up">
+            <div class="card-header"><h3><i class="fas fa-link"></i> Akses Cepat</h3></div>
+            <div class="card-body" style="display:flex; flex-direction:column; gap:12px">
+              <button class="btn btn-outline" style="width:100%; justify-content:flex-start; gap:12px">
+                <i class="fas fa-file-export"></i> Ekspor Laporan Nilai
+              </button>
+              <button class="btn btn-outline" style="width:100%; justify-content:flex-start; gap:12px">
+                <i class="fas fa-plus-circle"></i> Tambah Materi Baru
+              </button>
+              <button class="btn btn-outline" style="width:100%; justify-content:flex-start; gap:12px">
+                <i class="fas fa-bullhorn"></i> Kirim Pengumuman
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <style>
+    .admin-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .admin-table th { text-align: left; padding: 16px; background: var(--clr-bg); border-bottom: 1px solid var(--clr-border); color: var(--clr-text-light); border-top: 1px solid var(--clr-border); }
+    .admin-table td { padding: 16px; border-bottom: 1px solid var(--clr-border); }
+    .progress-mini { width: 100%; height: 6px; background: #eee; border-radius: 10px; overflow: hidden; margin-top: 4px; }
+    .progress-bar-mini { height: 100%; background: var(--clr-primary); transition: width 0.5s ease; }
+  </style>
+
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const stats = LMS.getAdminStats();
+      const students = LMS.getStudentList();
+
+      document.getElementById('totalStudents').textContent = stats.totalStudents;
+      document.getElementById('avgProgress').textContent = stats.avgProgress + '%';
+      document.getElementById('activeNow').textContent = stats.activeNow;
+      document.getElementById('pendingTasks').textContent = stats.pendingTasks;
+
+      const tbody = document.getElementById('studentSummaryBody');
+      students.forEach(s => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>
+            <div style="font-weight:600">${s.name}</div>
+          </td>
+          <td>${s.class}</td>
+          <td>
+            <div style="font-size:0.8rem">${s.progress}%</div>
+            <div class="progress-mini"><div class="progress-bar-mini" style="width:${s.progress}%"></div></div>
+          </td>
+          <td><span class="status-badge ${s.lastActive === 'Sekarang' ? 'success' : ''}" style="padding:4px 8px; border-radius:4px; font-size:0.75rem; background:#f0f0f0;">${s.lastActive}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    });
+  </script>
+</body>
+</html>
+

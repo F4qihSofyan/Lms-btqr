@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Halaman Induksi & Orientasi Pelajar - LMS BTQR">
+  <title>Induksi Pelajar - LMS BTQR</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-layout">
+    <div class="sidebar-overlay"></div>
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-icon">ب</div>
+          <div class="brand-text"><h3>LMS BTQR</h3><p>Bahasa Arab</p></div>
+        </div>
+      </div>
+      <nav class="sidebar-nav" style="gap: 4px; display: flex; flex-direction: column;">
+        <a href="dashboard.html"><span class="nav-icon"><i class="fas fa-th-large"></i></span> Dashboard</a>
+        <a href="profile.html"><span class="nav-icon"><i class="fas fa-user"></i></span> Profile</a>
+        <a href="#"><span class="nav-icon"><i class="fas fa-file-signature"></i></span> Pakta Integritas</a>
+        <a href="courses.html"><span class="nav-icon"><i class="fas fa-book"></i></span> Modul</a>
+        <a href="induksi.html" id="nav-induksi" class="active"><span class="nav-icon"><i class="fas fa-chalkboard-teacher"></i></span> Induksi</a>
+        <a href="tryout.html"><span class="nav-icon"><i class="fas fa-vial"></i></span> Try Out</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="user-avatar">MF</div>
+          <div class="user-info"><h4>Muhammad Faqih</h4><p>Peserta Didik</p></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle">☰</button>
+          <div class="breadcrumb">
+            <a href="dashboard.html">Dashboard</a>
+            <span class="sep">›</span>
+            <span>Induksi Pelajar</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="notif-btn"><i class="fas fa-bell"></i><span class="notif-dot"></span></button>
+          <div class="user-menu">
+            <div class="avatar">MF</div>
+            <span>Muhammad Faqih</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div class="welcome-banner animate-fade-up" style="background: linear-gradient(135deg, #0b6b5c 0%, #1a9e8b 100%);">
+          <div class="arabic-greeting">أَهْلًا وَسَهْلًا بِكُمْ فِي LMS BTQR</div>
+          <h2>Halaman Induksi & Orientasi</h2>
+          <p>Selamat bergabung di program Bimbingan Belajar Bahasa Arab Bait Tahfidz Al-Qur'an Ridhallah. Halaman ini akan memandu Anda memulai perjalanan belajar Anda.</p>
+        </div>
+
+        <div class="content-grid" style="grid-template-columns: 3fr 2fr;">
+          <div class="animate-fade-up">
+            <div class="card" style="margin-bottom: 24px;">
+              <div class="card-header">
+                <h3><i class="fas fa-play-circle"></i> Video Orientasi Platform</h3>
+              </div>
+              <div class="card-body">
+                <div style="background: #000; width: 100%; aspect-ratio: 16/9; border-radius: 8px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+                   <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" style="width:100%; height:100%; object-fit:cover; opacity: 0.6;" alt="Video Thumbnail">
+                   <div style="position: absolute; color: white; text-align: center;">
+                     <i class="fas fa-play-circle" style="font-size: 4rem; cursor: pointer;"></i>
+                     <p style="margin-top: 10px; font-weight: 600;">Putar Video Panduan (4:20)</p>
+                   </div>
+                </div>
+                <p style="margin-top: 16px; font-size: 0.9rem; color: #555;">Video ini menjelaskan cara mengakses modul, mengerjakan tugas, hingga mengikuti ujian try out di platform LMS BTQR.</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3><i class="fas fa-list-check"></i> Langkah Pertama Peserta Didik</h3>
+              </div>
+              <div class="card-body">
+                <style>
+                  .onboarding-list { list-style: none; padding: 0; }
+                  .onboarding-list li { display: flex; gap: 16px; margin-bottom: 18px; align-items: flex-start; }
+                  .onboarding-list .step-num { width: 32px; height: 32px; background: var(--clr-primary-light); color: var(--clr-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0; }
+                  .onboarding-list h4 { margin-bottom: 4px; font-size: 1rem; }
+                  .onboarding-list p { font-size: 0.85rem; color: #666; }
+                </style>
+                <ul class="onboarding-list">
+                  <li>
+                    <div class="step-num">1</div>
+                    <div>
+                      <h4>Lengkapi Profil Anda</h4>
+                      <p>Pastikan nama dan nomor rekening belajar Anda sudah sesuai di halaman profil.</p>
+                      <a href="profile.html" class="text-primary" style="font-size: 0.8rem; font-weight: 600;">Menuju Profil →</a>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="step-num">2</div>
+                    <div>
+                      <h4>Setujui Pakta Integritas</h4>
+                      <p>Anda diwajibkan menyetujui komitmen belajar sebelum mengakses materi utama.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="step-num">3</div>
+                    <div>
+                      <h4>Jelajahi Modul Belajar</h4>
+                      <p>Mulai dengan Modul 1 pada mata pelajaran yang telah ditugaskan kepada Anda.</p>
+                      <a href="courses.html" class="text-primary" style="font-size: 0.8rem; font-weight: 600;">Lihat Modul →</a>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="animate-fade-up delay-2">
+            <div class="card" style="margin-bottom: 24px;">
+              <div class="card-header">
+                <h3><i class="fas fa-download"></i> Sumber Daya & Unduhan</h3>
+              </div>
+              <div class="card-body" style="padding: 0;">
+                <div style="padding: 16px 20px; border-bottom: 1px solid #eee; display: flex; align-items: center; justify-content: space-between;">
+                   <div style="display: flex; align-items: center; gap: 12px;">
+                      <i class="fas fa-file-pdf" style="color: #e74c3c; font-size: 1.2rem;"></i>
+                      <div>
+                        <div style="font-weight: 600; font-size: 0.9rem;">Silabus Program</div>
+                        <div style="font-size: 0.75rem; color: #888;">PDF - 2.4 MB</div>
+                      </div>
+                   </div>
+                   <button class="btn btn-outline btn-sm"><i class="fas fa-download"></i></button>
+                </div>
+                <div style="padding: 16px 20px; border-bottom: 1px solid #eee; display: flex; align-items: center; justify-content: space-between;">
+                   <div style="display: flex; align-items: center; gap: 12px;">
+                      <i class="fas fa-calendar-alt" style="color: #3498db; font-size: 1.2rem;"></i>
+                      <div>
+                        <div style="font-weight: 600; font-size: 0.9rem;">Kalender Akademik 2026</div>
+                        <div style="font-size: 0.75rem; color: #888;">PDF - 1.1 MB</div>
+                      </div>
+                   </div>
+                   <button class="btn btn-outline btn-sm"><i class="fas fa-download"></i></button>
+                </div>
+                <div style="padding: 16px 20px; display: flex; align-items: center; justify-content: space-between;">
+                   <div style="display: flex; align-items: center; gap: 12px;">
+                      <i class="fas fa-book" style="color: #27ae60; font-size: 1.2rem;"></i>
+                      <div>
+                        <div style="font-weight: 600; font-size: 0.9rem;">Panduan Pengguna (User Guide)</div>
+                        <div style="font-size: 0.75rem; color: #888;">PDF - 3.8 MB</div>
+                      </div>
+                   </div>
+                   <button class="btn btn-outline btn-sm"><i class="fas fa-download"></i></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" style="background: var(--clr-primary-light); border-color: var(--clr-primary);">
+              <div class="card-body text-center">
+                <div style="font-size: 2rem; color: var(--clr-primary); margin-bottom: 12px;"><i class="fas fa-headset"></i></div>
+                <h4 style="color: var(--clr-primary);">Butuh Bantuan?</h4>
+                <p style="font-size: 0.85rem; margin-bottom: 16px;">Jika Anda mengalami kesulitan teknis atau memiliki pertanyaan tentang program, tim support kami siap membantu.</p>
+                <a href="https://wa.me/6281234567890" class="btn btn-primary btn-sm" style="width: 100%; background: #25D366; border: none;"><i class="fab fa-whatsapp"></i> Hubungi Admin (Faqih) via WA</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

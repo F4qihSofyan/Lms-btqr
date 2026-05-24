@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LMS Bimbingan Belajar Bahasa Arab - Baitz Tahfidz Qur'an Rancaekek. Platform pembelajaran bahasa Arab online.">
+  <title>LMS BTQR - Bait Tahfidz Al-Qur'an Ridhallah</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="login-page">
+    <div class="login-card animate-fade-up">
+      <!-- Banner Image -->
+      <div class="login-banner-overlay">
+        <img src="assets/images/login-banner.png" alt="Belajar Bahasa Arab" class="login-banner">
+        <div class="login-banner-text">
+          <h2>Mengajar dengan Ilmu,<br>Mendidik dengan Hati</h2>
+        </div>
+      </div>
+
+      <!-- Login Body -->
+      <div class="login-body">
+        <div class="login-logo">
+          <div class="logo-icon">ب</div>
+          <div class="logo-text">
+            LMS BTQR
+            <span>Bimbingan Belajar Bahasa Arab</span>
+          </div>
+        </div>
+
+        <div id="studentLogin" class="animate-fade-up">
+           <p class="login-title">Pilih Akun Login Pelajar</p>
+           <button class="btn btn-outline btn-lg google-btn" onclick="loginWithGoogle()" style="width:100%; display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:20px; border:1px solid #dadce0; color:#3c4043; background:white; font-weight:500;">
+             <img src="https://www.gstatic.com/images/branding/product/1x/gsa_512dp.png" alt="Google" style="width:20px; height:20px;">
+             Masuk dengan Google SSO
+           </button>
+           
+           <div class="login-sep">
+             <span>ATAU</span>
+           </div>
+           
+           <button class="btn btn-ghost" onclick="toggleAdminForm()" style="width:100%; font-size:0.9rem; color:var(--clr-primary); font-weight:600;">
+             <i class="fas fa-lock"></i> Akses Halaman Admin/Dosen
+           </button>
+        </div>
+
+        <form id="loginForm" autocomplete="off" style="display:none" class="animate-fade-up">
+          <p class="login-title">Login Dashboard Admin</p>
+          <div class="form-group">
+            <span class="input-icon"><i class="fas fa-envelope"></i></span>
+            <input type="email" id="username" placeholder="Email Admin" required>
+          </div>
+          <div class="form-group">
+            <span class="input-icon"><i class="fas fa-key"></i></span>
+            <input type="password" id="password" placeholder="Password Admin" required>
+            <button type="button" class="toggle-password"><i class="fas fa-eye"></i></button>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:12px">
+            <button type="submit" class="btn btn-primary btn-lg">Masuk Admin</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="toggleAdminForm()">Kembali ke Login Pelajar</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Footer -->
+      <div class="login-footer">
+        <p>© 2026 <a href="#">LMS BTQR</a> - Bait Tahfidz Al-Qur'an Ridhallah</p>
+        <p>Program Bimbingan Belajar Bahasa Arab</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+

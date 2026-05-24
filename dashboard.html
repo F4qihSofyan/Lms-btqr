@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard LMS Bimbingan Belajar Bahasa Arab - Pantau progres belajar Anda.">
+  <title>LMS BTQR - Bait Tahfidz Al-Qur'an Ridhallah</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-layout">
+    <div class="sidebar-overlay"></div>
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-icon">ب</div>
+          <div class="brand-text"><h3>LMS BTQR</h3><p>Bahasa Arab</p></div>
+        </div>
+      </div>
+            <nav class="sidebar-nav" style="gap: 4px; display: flex; flex-direction: column;">
+        <a href="dashboard.html" class="active"><span class="nav-icon"><i class="fas fa-th-large"></i></span> Dashboard</a>
+        <a href="profile.html" ><span class="nav-icon"><i class="fas fa-user"></i></span> Profile</a>
+        <a href="#" ><span class="nav-icon"><i class="fas fa-file-signature"></i></span> Pakta Integritas</a>
+        <a href="courses.html" ><span class="nav-icon"><i class="fas fa-book"></i></span> Modul</a>
+        <a href="induksi.html" ><span class="nav-icon"><i class="fas fa-chalkboard-teacher"></i></span> Induksi</a>
+        <a href="tryout.html" ><span class="nav-icon"><i class="fas fa-vial"></i></span> Try Out</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="user-avatar" id="sidebarAvatar">MF</div>
+          <div class="user-info"><h4 id="sidebarName">Muhammad Faqih</h4><p>Peserta Didik</p></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle">☰</button>
+          <h1>Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <button class="notif-btn" onclick="toggleNotif()">
+            <i class="fas fa-bell"></i><span class="notif-dot" id="notifDot" style="display:none"></span>
+          </button>
+          <div class="user-menu">
+            <div class="avatar" id="topbarAvatar">MF</div>
+            <span id="topbarName">Muhammad Faqih</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Notification Dropdown will be injected by main.js -->
+
+      <div class="page-content">
+        <div class="welcome-banner animate-fade-up">
+          <div class="arabic-greeting">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+          <h2 id="welcomeText">Selamat Datang! </h2>
+          <p>Lanjutkan perjalanan belajar bahasa Arab Anda. Tetap semangat dan konsisten dalam menuntut ilmu.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card animate-fade-up delay-1">
+            <div class="stat-icon green"><i class="fas fa-book"></i></div>
+            <div class="stat-value" id="statCourses">1</div>
+            <div class="stat-label">Mata Pelajaran Aktif</div>
+          </div>
+          <div class="stat-card animate-fade-up delay-2">
+            <div class="stat-icon orange"><i class="fas fa-check-circle"></i></div>
+            <div class="stat-value" id="statModules">0</div>
+            <div class="stat-label">Modul Selesai</div>
+          </div>
+          <div class="stat-card animate-fade-up delay-3">
+            <div class="stat-icon blue"><i class="fas fa-clock"></i></div>
+            <div class="stat-value" id="statTime" style="font-size:1.4rem">0j 0m</div>
+            <div class="stat-label">Waktu Belajar (Jam Online)</div>
+          </div>
+          <div class="stat-card animate-fade-up delay-4">
+            <div class="stat-icon red"><i class="fas fa-award"></i></div>
+            <div class="stat-value" id="statAvg">0</div>
+            <div class="stat-label">Rata-rata Nilai</div>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <div class="card animate-fade-up">
+            <div class="card-header">
+              <h3><i class="fas fa-book-open"></i> Progres Mata Pelajaran</h3>
+              <a href="courses.html" class="card-action">Lihat Semua →</a>
+            </div>
+            <div class="card-body" id="courseProgressList">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <div class="card animate-fade-up delay-2">
+            <div class="card-header">
+              <h3><i class="fas fa-calendar-alt"></i> Jadwal Mendatang</h3>
+              <a href="#" class="card-action">Semua →</a>
+            </div>
+            <div class="card-body" id="scheduleList">
+              <!-- Schedule from notifications -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    function initDashboard() {
+      const user = LMS.getUser();
+      if(user) document.getElementById('welcomeText').textContent = `Selamat Datang, ${user.shortName}! `;
+
+      // Notif dot initialization handled by main.js
+
+      renderStats();
+      renderCourseProgress();
+      renderSchedule();
+
+      // Dynamic timer ticking
+      setInterval(() => {
+        const t = LMS.getTotalOnlineTime();
+        const m = Math.floor(t / 60);
+        const h = Math.floor(m / 60);
+        document.getElementById('statTime').textContent = `${h}j ${m%60}m`;
+      }, 60000); // update per minute
+    }
+
+    function renderStats() {
+      const completedNahwu = LMS.getCompletedModules('nahwu');
+      document.getElementById('statModules').textContent = completedNahwu;
+      
+      const t = LMS.getTotalOnlineTime();
+      const m = Math.floor(t / 60);
+      const h = Math.floor(m / 60);
+      document.getElementById('statTime').textContent = `${h}j ${m%60}m`;
+
+      const avg = LMS.getCourseAverage('nahwu');
+      document.getElementById('statAvg').textContent = avg;
+    }
+
+    function renderCourseProgress() {
+      const nahwuProg = LMS.getCourseProgress('nahwu');
+      const html = `
+        <div class="course-list-item" style="cursor:pointer" onclick="window.location.href='course-detail.html'">
+          <img src="assets/images/course-nahwu.png" alt="Nahwu" class="course-thumb">
+          <div class="course-info">
+            <h4>Ilmu Nahwu (Tata Bahasa)</h4>
+            <p>Modul Aktif: Pembagian Kalimat</p>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: ${nahwuProg}%"></div>
+            </div>
+          </div>
+          <div class="progress-mini">
+            <span class="percent">${nahwuProg}%</span>
+          </div>
+        </div>
+        <div class="course-list-item" style="opacity:0.6">
+          <img src="assets/images/course-qiraah.png" alt="Qira'ah" class="course-thumb">
+          <div class="course-info">
+            <h4>Qira'ah (Membaca Teks Arab)</h4>
+            <p>Belum Dimulai</p>
+            <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+          </div>
+          <div class="progress-mini"><span class="percent">0%</span></div>
+        </div>
+      `;
+      document.getElementById('courseProgressList').innerHTML = html;
+    }
+
+    function renderSchedule() {
+      const notifs = LMS.getNotifications().slice(0,4);
+      let html = '';
+      notifs.forEach(n => {
+        const d = new Date(n.timestamp);
+        html += `
+          <div class="schedule-item">
+            <div class="schedule-date">
+              <span class="day">${d.getDate()}</span>
+              <span class="month">${d.toLocaleString('id-ID', {month:'short'})}</span>
+            </div>
+            <div class="schedule-info">
+              <h4>${n.title}</h4>
+              <p>${n.message}</p>
+            </div>
+          </div>
+        `;
+      });
+      document.getElementById('scheduleList').innerHTML = html || '<p>Tidak ada jadwal mendatang.</p>';
+    }
+
+
+    initDashboard();
+  </script>
+</body>
+</html>
+

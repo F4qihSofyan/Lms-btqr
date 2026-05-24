@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manajemen Modul - Admin LMS BTQR">
+  <title>LMS BTQR - Bait Tahfidz Al-Qur'an Ridhallah</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-layout">
+    <div class="sidebar-overlay"></div>
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-icon">ب</div>
+          <div class="brand-text"><h3>LMS BTQR</h3><p>Admin Portal</p></div>
+        </div>
+      </div>
+      <nav class="sidebar-nav" style="gap: 4px; display: flex; flex-direction: column;">
+        <a href="admin-dashboard.html"><i class="fas fa-chart-line nav-icon"></i> Dashboard</a>
+        <a href="admin-students.html"><i class="fas fa-users nav-icon"></i> Monitoring Siswa</a>
+        <a href="admin-courses.html" class="active"><i class="fas fa-book nav-icon"></i> Manajemen Modul</a>
+        <a href="#"><i class="fas fa-award nav-icon"></i> Rekap Nilai</a>
+        <a href="#"><i class="fas fa-cog nav-icon"></i> Pengaturan</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user"> AR </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+          <div class="breadcrumb">
+            <a href="admin-dashboard.html">Admin Dashboard</a>
+            <span class="sep">›</span>
+            <span>Manajemen Modul</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div class="page-header animate-fade-up">
+           <h2><i class="fas fa-book"></i> Pengaturan Mata Pelajaran</h2>
+           <button class="btn btn-primary" onclick="showNotification('Fitur tambah modul baru dalam pengembangan.', 'info')">
+             <i class="fas fa-plus"></i> Tambah Modul
+           </button>
+        </div>
+
+        <div class="course-grid animate-fade-up" style="margin-top:20px">
+          <!-- Nahwu -->
+          <div class="card module-card">
+            <div class="card-body">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                <div>
+                  <span class="badge" style="background:#e8f0fe; color:#1a73e8; margin-bottom:10px; display:inline-block">ID: nahwu</span>
+                  <h3>Ilmu Nahwu</h3>
+                  <p style="font-size:0.85rem; color:#666">Bimbingan Belajar Bahasa Arab Tingkat Dasar</p>
+                </div>
+                <div class="status-toggle">
+                  <span style="font-size:0.8rem; font-weight:600; color:#27ae60">AKTIF</span>
+                </div>
+              </div>
+              <div class="module-stats" style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:20px; border-top:1px solid #eee; padding-top:15px">
+                 <div class="m-stat">
+                   <div style="font-size:1.1rem; font-weight:700">8</div>
+                   <div style="font-size:0.75rem; color:#888">Materi</div>
+                 </div>
+                 <div class="m-stat">
+                   <div style="font-size:1.1rem; font-weight:700">120</div>
+                   <div style="font-size:0.75rem; color:#888">Siswa Terdaftar</div>
+                 </div>
+              </div>
+              <div style="margin-top:20px; display:flex; gap:10px">
+                <button class="btn btn-outline btn-sm" style="flex:1" onclick="showNotification('Editor modul terbuka.', 'success')">Edit Materi</button>
+                <button class="btn btn-outline btn-sm" style="flex:1">Bank Soal</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dummy Module 2 -->
+          <div class="card module-card">
+            <div class="card-body">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                <div>
+                  <span class="badge" style="background:#fef3e6; color:#e67e22; margin-bottom:10px; display:inline-block">ID: shorof</span>
+                  <h3>Ilmu Shorof</h3>
+                  <p style="font-size:0.85rem; color:#666">Tashrif & Perubahan Kata Dasar</p>
+                </div>
+                <div class="status-toggle">
+                  <span style="font-size:0.8rem; font-weight:600; color:#888">DRAF</span>
+                </div>
+              </div>
+              <div class="module-stats" style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:20px; border-top:1px solid #eee; padding-top:15px">
+                 <div class="m-stat">
+                   <div style="font-size:1.1rem; font-weight:700">6</div>
+                   <div style="font-size:0.75rem; color:#888">Materi</div>
+                 </div>
+                 <div class="m-stat">
+                   <div style="font-size:1.1rem; font-weight:700">0</div>
+                   <div style="font-size:0.75rem; color:#888">Siswa Terdaftar</div>
+                 </div>
+              </div>
+              <div style="margin-top:20px; display:flex; gap:10px">
+                <button class="btn btn-primary btn-sm" style="flex:1">Publikasikan</button>
+                <button class="btn btn-outline btn-sm" style="flex:1">Edit Materi</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <style>
+    .module-card:hover { transform: translateY(-5px); transition: all 0.3s ease; box-shadow: var(--shadow-lg); border-color: var(--clr-primary); }
+    .m-stat { text-align: center; background: #fafafa; padding: 10px; border-radius: 8px; }
+  </style>
+
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+
